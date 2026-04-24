@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ครูสอนเด็กใช้ AI — Workshop 4 ชั่วโมง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-styles.css">
+<script src="deck-stage.js"></script>
+<style>
+/* Slide-specific styles */
+#s1 { background: var(--bg-dark); color: var(--white); justify-content: space-between; }
+#s1 .main-title { font-size: 104px; font-weight: 800; line-height: 1.05; margin-top: 20px; }
+#s1 .main-title span { color: var(--coral); }
+#s1 .quote-block { border-left: 4px solid var(--coral); padding-left: 32px; margin-top: auto; margin-bottom: 16px; }
+#s1 .quote-text { font-size: 38px; font-weight: 400; line-height: 1.5; color: rgba(255,255,255,0.85); font-style: italic; }
+#s1 .meta { display: flex; gap: 56px; font-size: var(--label); color: rgba(255,255,255,0.55); margin-top: 40px; }
+#s1 .meta strong { color: rgba(255,255,255,0.85); }
+
+/* Agenda 4-block */
+.blocks-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+.block-card { background: var(--sand); border-radius: 12px; padding: 36px 40px; display: flex; flex-direction: column; gap: 12px; }
+.block-card.hi { background: var(--coral); color: var(--white); }
+.block-card.hi .block-time { opacity: 0.8; }
+.block-time { font-size: var(--label); font-weight: 600; opacity: 0.7; }
+.block-name { font-size: 40px; font-weight: 800; line-height: 1.15; }
+.block-desc { font-size: 26px; font-weight: 400; opacity: 0.85; line-height: 1.5; }
+
+/* Tools compare */
+.tools-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; flex: 1; }
+.tool-card { background: var(--sand); border-radius: 14px; padding: 36px 36px; display: flex; flex-direction: column; gap: 14px; }
+.tool-card .tool-name { font-size: 44px; font-weight: 800; color: var(--coral); }
+.tool-card .tool-desc { font-size: var(--small); color: var(--text-mid); line-height: 1.5; }
+.tool-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tool-card ul li { font-size: 26px; padding-left: 24px; position: relative; line-height: 1.5; }
+.tool-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--coral); font-weight: 700; }
+
+/* 7 capabilities grid */
+.cap7-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; flex: 1; }
+.cap-card { background: var(--sand); border-radius: 10px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px; }
+.cap-card.dark { background: var(--bg-dark); color: var(--white); }
+.cap-card.dark .cap-name { color: var(--coral); }
+.cap-card.dark .cap-what { color: rgba(255,255,255,0.7); }
+.cap-icon { font-size: 40px; }
+.cap-name { font-size: 28px; font-weight: 700; }
+.cap-what { font-size: var(--label); color: var(--text-mid); line-height: 1.4; }
+.cap-eg { font-size: 24px; color: var(--coral); font-weight: 500; margin-top: 4px; }
+
+/* 7 weaknesses grid */
+.weak-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; flex: 1; }
+.weak-card { background: #FDF0EC; border: 2px solid var(--coral-light); border-radius: 10px; padding: 22px 22px; display: flex; flex-direction: column; gap: 8px; }
+.weak-card .weak-icon { font-size: 36px; }
+.weak-card .weak-name { font-size: 28px; font-weight: 700; color: var(--coral-dark); }
+.weak-card .weak-risk { font-size: 24px; color: var(--text-mid); line-height: 1.4; }
+
+/* Cycle 4-step */
+.cycle-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; flex: 1; }
+.cycle-step { background: var(--sand); border-radius: 12px; padding: 40px 32px; display: flex; flex-direction: column; gap: 18px; }
+.cycle-step .step-name { font-size: 48px; font-weight: 800; color: var(--coral); line-height: 1; }
+.cycle-step .step-num { font-size: var(--label); color: var(--text-light); font-weight: 700; letter-spacing: 0.08em; }
+.cycle-step ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.cycle-step ul li { font-size: 26px; padding-left: 22px; position: relative; line-height: 1.5; }
+.cycle-step ul li::before { content: '—'; position: absolute; left: 0; color: var(--tan); }
+
+/* 5 roles row layout */
+.roles-list { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.role-row { display: grid; grid-template-columns: 72px 420px 1fr auto; align-items: center; gap: 28px; background: var(--sand); border-radius: 10px; padding: 22px 32px; }
+.role-row .role-num-big { font-size: 40px; font-weight: 800; color: var(--coral); }
+.role-row .role-name { font-size: 32px; font-weight: 700; }
+.role-row .role-when { font-size: 26px; color: var(--text-mid); line-height: 1.45; }
+.role-row .role-tool { font-size: 24px; font-weight: 600; color: var(--coral); background: white; padding: 8px 16px; border-radius: 20px; white-space: nowrap; }
+
+/* Role detail body */
+.role-body { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+.role-body .card.full { grid-column: span 2; }
+
+/* Use cases columns */
+.uc-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; flex: 1; }
+.uc-col-header { background: var(--text); color: var(--white); border-radius: 8px 8px 0 0; padding: 14px 16px; font-size: 26px; font-weight: 700; text-align: center; }
+.uc-items { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.uc-item { background: var(--sand); border-radius: 8px; padding: 14px 16px; font-size: 24px; line-height: 1.4; }
+.uc-item .uc-num { font-weight: 700; color: var(--coral); }
+.uc-item .uc-tool { font-size: 24px; color: var(--text-mid); margin-top: 4px; }
+
+/* UC deep dive */
+.uc-deep { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; flex: 1; }
+.uc-deep-card { background: var(--sand); border-radius: 12px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.uc-deep-card .uc-deep-num { font-size: 28px; font-weight: 800; color: var(--coral); }
+.uc-deep-card .uc-deep-title { font-size: 30px; font-weight: 700; line-height: 1.3; }
+.uc-deep-card .uc-deep-meta { font-size: 24px; color: var(--text-mid); }
+.uc-deep-card .uc-deep-out { font-size: 25px; color: var(--text); background: var(--white); border-radius: 8px; padding: 10px 14px; margin-top: auto; }
+
+/* Rules */
+.rules-grid { display: flex; flex-direction: column; gap: 18px; flex: 1; }
+.rule-item { display: grid; grid-template-columns: 64px 300px 1fr; align-items: center; gap: 28px; background: var(--sand); border-radius: 12px; padding: 22px 28px; }
+.rule-item .rule-title { font-size: 32px; font-weight: 700; color: var(--coral); }
+.rule-item .rule-text { font-size: 26px; color: var(--text); line-height: 1.5; }
+
+/* AI-Proof 4 methods */
+.proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+.proof-card { background: var(--sand); border-radius: 12px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.proof-card .proof-num { font-size: 56px; font-weight: 800; color: var(--coral); line-height: 1; }
+.proof-card .proof-title { font-size: 32px; font-weight: 700; }
+.proof-card .proof-desc { font-size: 26px; color: var(--text-mid); line-height: 1.55; }
+
+/* Red flags grid */
+.flags-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.flag { display: flex; align-items: flex-start; gap: 18px; background: #FDF0EC; border: 2px solid var(--coral-light); border-radius: 10px; padding: 22px 24px; }
+.flag-icon { font-size: 34px; flex-shrink: 0; margin-top: 2px; }
+.flag-text { font-size: 26px; line-height: 1.5; }
+.flag-text .small { font-size: 24px; color: var(--text-mid); display: block; margin-top: 2px; }
+
+/* Action plan */
+.plan-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; flex: 1; }
+.day-card { background: var(--sand); border-radius: 12px; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; }
+.day-card.first { background: var(--coral); color: var(--white); }
+.day-card.weekend { background: var(--bg-warm); }
+.day-label { font-size: 32px; font-weight: 800; }
+.day-action { font-size: 26px; line-height: 1.55; }
+.day-tool { font-size: var(--label); color: var(--coral); font-weight: 600; margin-top: auto; }
+.day-card.first .day-tool { color: rgba(255,255,255,0.85); }
+
+/* Big number stat */
+.big-stat { display: flex; flex-direction: column; gap: 20px; justify-content: center; align-items: center; text-align: center; flex: 1; }
+.big-stat .stat-num { font-size: 220px; font-weight: 800; color: var(--coral); line-height: 1; }
+.big-stat .stat-label { font-size: 40px; color: var(--text); font-weight: 500; max-width: 1200px; line-height: 1.4; }
+
+/* Closing */
+.closing-slide { background: var(--bg-dark) !important; color: var(--white) !important; justify-content: center !important; align-items: center !important; text-align: center !important; }
+.closing-slide .closing-label { font-size: var(--label); color: var(--coral); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 40px; font-weight: 600; }
+.closing-slide .closing-quote { font-size: 56px; font-weight: 600; line-height: 1.5; max-width: 1400px; font-style: italic; }
+.closing-slide .closing-quote strong { color: var(--coral); font-style: normal; }
+.closing-slide .closing-attr { font-size: var(--small); color: rgba(255,255,255,0.45); margin-top: 48px; }
+.closing-slide .tool-chips { display: flex; gap: 20px; margin-top: 56px; justify-content: center; }
+.closing-slide .chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.75); padding: 12px 32px; border-radius: 30px; font-size: var(--small); }
+
+/* Title sequence list */
+.title-seq { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.title-seq .seq-item { display: grid; grid-template-columns: 90px 1fr; gap: 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--sand); }
+.title-seq .seq-num { font-size: 28px; font-weight: 800; color: var(--coral); }
+.title-seq .seq-text { font-size: 28px; font-weight: 500; }
+
+/* Two column text */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; flex: 1; }
+
+/* Mantra */
+.mantra { display: flex; flex-direction: column; justify-content: center; flex: 1; max-width: 1500px; }
+.mantra .mantra-txt { font-size: 68px; font-weight: 700; line-height: 1.35; color: var(--text); }
+.mantra .mantra-txt strong { color: var(--coral); }
+.mantra .mantra-by { font-size: var(--small); color: var(--text-light); margin-top: 32px; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- ============= 1. TITLE ============= -->
+<section id="s1" data-label="01 Title">
+  <div class="eyebrow">Workshop · 4 ชั่วโมง · สำหรับครูระดับมัธยม</div>
+  <div class="main-title">ครูสอนเด็ก<br><span>ใช้ AI</span></div>
+  <div class="quote-block" style="margin-top:40px;">
+    <div class="quote-text">"AI ไม่ใช่เครื่องมือทำการบ้านให้เด็ก<br>แต่เป็นเพื่อนที่ทำให้เด็ก <strong style="color:var(--coral);font-style:normal;">'คิดเป็น'</strong> มากขึ้น"</div>
+  </div>
+  <div class="meta">
+    <span>กลุ่มเป้าหมาย <strong>ครู ม.ต้น–ปลาย 70% / ป.ปลาย 30%</strong></span>
+    <span>เครื่องมือ <strong>Gemini · NotebookLM · Claude</strong></span>
+  </div>
+</section>
+
+<!-- ============= 2. MANTRA ============= -->
+<section id="s2" data-label="02 Mantra">
+  <div class="eyebrow">หัวใจของ Workshop</div>
+  <div class="mantra">
+    <div class="mantra-txt">
+      AI จะทำให้เด็ก<br>
+      <strong>"คิดแย่ลง"</strong> ถ้าใช้เป็น<strong>คนทำการบ้าน</strong><br>
+      และทำให้เด็ก<br>
+      <strong>"คิดเก่งขึ้น"</strong> ถ้าใช้เป็น<strong>เพื่อนฝึกคิด</strong>
+    </div>
+    <div class="mantra-by">ครูคือคนที่จะเลือกว่าเด็กจะได้แบบไหน</div>
+  </div>
+</section>
+
+<!-- ============= 3. WHY NOW ============= -->
+<section id="s3" data-label="03 ทำไมต้องเรียนตอนนี้">
+  <div class="eyebrow">ทำไมต้องเรียนตอนนี้</div>
+  <h1 class="slide-title">ห้ามเด็กใช้ AI ก็ไม่ได้ ปล่อยเด็กใช้เองก็ไม่ได้</h1>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-big-label">ความจริงในห้องเรียน</div>
+      <ul class="dash-list">
+        <li>เด็กใช้ AI อยู่แล้ว — ครูไม่เห็นไม่ได้แปลว่าไม่มี</li>
+        <li>AI ทำการบ้านได้ดีกว่าเด็กส่วนใหญ่</li>
+        <li>Assignment แบบเดิมจะ "ล้าสมัย" ภายใน 1–2 ปี</li>
+        <li>เด็กไม่มีใครสอนให้ใช้อย่างถูกต้อง</li>
+      </ul>
+    </div>
+    <div class="card" style="background: var(--coral); color: var(--white);">
+      <div class="card-big-label" style="color: var(--white);">ทางเลือกของครู</div>
+      <ul class="dash-list" style="color: var(--white);">
+        <li style="color: var(--white);">ห้ามใช้ → เด็กยังใช้ แค่แอบ</li>
+        <li style="color: var(--white);">ปล่อยใช้ → เด็กไม่คิดเอง</li>
+        <li style="color: var(--white);"><strong>สอนให้ใช้เป็น → เด็กคิดเก่งขึ้น</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 4. TOOLS ============= -->
+<section id="s4" data-label="04 เครื่องมือ 3 ตัว">
+  <div class="eyebrow">เครื่องมือใน Workshop</div>
+  <h1 class="slide-title">AI 3 ตัว <span class="accent">— ใช้ต่างบทบาท</span></h1>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-name">Gemini</div>
+      <div class="tool-desc">ตัวหลัก — ใช้ได้แทบทุกอย่าง</div>
+      <ul>
+        <li>ค้นข้อมูลสดจากเว็บ</li>
+        <li>Voice mode คุยเป็นเสียง</li>
+        <li>รับภาพ โจทย์เลข กราฟ</li>
+        <li>Role-play, Debate, Brainstorm</li>
+      </ul>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">NotebookLM</div>
+      <div class="tool-desc">เครื่องมือตำรา + สอบ</div>
+      <ul>
+        <li>อัปโหลด PDF แล้วถามได้</li>
+        <li>สร้าง Podcast จากตำราอัตโนมัติ</li>
+        <li>มี citation อ้างอิงแน่น</li>
+        <li>สรุปคลิป YouTube</li>
+      </ul>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Claude</div>
+      <div class="tool-desc">สำหรับงาน "ลึก"</div>
+      <ul>
+        <li>ภาษาไทยเข้าใจลึก</li>
+        <li>วิจารณ์เรียงความละเอียด</li>
+        <li>งานที่ต้อง reflect</li>
+        <li>Accountability partner</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 5. AGENDA 4 BLOCKS ============= -->
+<section id="s5" data-label="05 เนื้อหาวันนี้">
+  <h1 class="slide-title">เนื้อหาวันนี้</h1>
+  <div class="blocks-4">
+    <div class="block-card">
+      <div class="block-time">09:00 – 10:10 · 70 นาที</div>
+      <div class="block-name">Block 1<br>AI ทำได้ / ทำไม่ได้</div>
+      <div class="block-desc">7 ความสามารถ + 7 จุดอ่อน + วงจร Ask-Assess-Verify-Apply</div>
+    </div>
+    <div class="block-card hi">
+      <div class="block-time">10:25 – 11:55 · 90 นาที</div>
+      <div class="block-name">Block 2 ★<br>5 บทบาทของ AI</div>
+      <div class="block-desc">หัวใจ Workshop · ครูได้ลองเป็น "เด็ก" ใน 5 บทบาท + 2 activities</div>
+    </div>
+    <div class="block-card">
+      <div class="block-time">12:10 – 12:50 · 40 นาที</div>
+      <div class="block-name">Block 3<br>Use Cases + กฎห้องเรียน</div>
+      <div class="block-desc">20 Use Cases · Classroom Rules · AI-Proof Assignment · Red Flags</div>
+    </div>
+    <div class="block-card">
+      <div class="block-time">12:50 – 13:00 · 10 นาที</div>
+      <div class="block-name">ปิด Workshop<br>Action Plan</div>
+      <div class="block-desc">แผน 1 สัปดาห์ + เป้า 30 วัน + Q&amp;A</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 6. SCHEDULE TABLE ============= -->
+<section id="s6" data-label="06 ตารางเวลา">
+  <h1 class="slide-title">ตารางเวลา Workshop</h1>
+  <table class="data">
+    <thead><tr><th>เวลา</th><th>Block</th><th>หัวข้อ</th><th>ครูได้อะไร</th></tr></thead>
+    <tbody>
+      <tr><td class="time-col">09:00–10:10</td><td><strong>Block 1</strong></td><td>AI Capabilities &amp; Limitations<br><span class="detail">7 ความสามารถ · 7 จุดอ่อน · วงจร Ask-Assess-Verify-Apply</span></td><td class="detail">รู้ว่า AI ทำอะไรได้/ไม่ได้ สอนเด็กได้</td></tr>
+      <tr><td class="time-col">10:10–10:25</td><td>☕</td><td>พักเบรก</td><td>—</td></tr>
+      <tr><td class="time-col">10:25–11:55</td><td><strong>Block 2</strong></td><td>5 บทบาทของ AI<br><span class="detail">Brainstorming · Debate · Criticizer · Tutor · Partner + 2 Activities</span></td><td class="detail">เคยเป็นเด็กใน 5 บทบาท</td></tr>
+      <tr><td class="time-col">11:55–12:10</td><td>☕</td><td>พักเบรก</td><td>—</td></tr>
+      <tr><td class="time-col">12:10–12:50</td><td><strong>Block 3</strong></td><td>Use Cases + Classroom Management<br><span class="detail">20 Use Cases · Classroom Rules · AI-Proof Assignment · Red Flags</span></td><td class="detail">เลือก use case + เตรียมกฎห้อง</td></tr>
+      <tr><td class="time-col">12:50–13:00</td><td><strong>ปิด</strong></td><td>Action Plan + Q&amp;A</td><td class="detail">แผน 1 สัปดาห์</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============= 7. SECTION BLOCK 1 ============= -->
+<section id="s7" class="section-slide" data-label="07 Section Block 1">
+  <div class="section-label">Block 1 · 09:00 – 10:10</div>
+  <h1>AI Capabilities<br>&amp; <span>Limitations</span></h1>
+  <div class="section-sub">ก่อนสอนเด็กใช้ AI — ครูต้องรู้ว่า AI <strong style="color:var(--coral);">ทำอะไรได้</strong> และ <strong style="color:var(--coral);">ระวังอะไร</strong></div>
+</section>
+
+<!-- ============= 8. BLOCK 1 GOAL ============= -->
+<section id="s8" data-label="08 Block 1 เป้าหมาย">
+  <div class="eyebrow">Block 1 — เป้าหมาย</div>
+  <h1 class="slide-title">ครูต้องตอบเด็กได้ 3 คำถามนี้</h1>
+  <div class="two-col" style="margin-top: 40px;">
+    <div class="card">
+      <div class="num-badge">1</div>
+      <div class="card-big-label">AI ทำอะไรได้ดี?</div>
+      <div class="card-content">7 ความสามารถที่ใช้ประโยชน์ได้กับการเรียน ครูรู้ว่าสอนเด็กให้ใช้กับอะไรได้บ้าง</div>
+    </div>
+    <div class="card">
+      <div class="num-badge">2</div>
+      <div class="card-big-label">AI ทำอะไรไม่ได้?</div>
+      <div class="card-content">7 จุดอ่อนที่ต้องระวัง ครูรู้ว่าตรงไหนเด็กอาจโดนหลอก และสอนให้เด็กระมัดระวัง</div>
+    </div>
+    <div class="card full" style="grid-column: span 2;">
+      <div class="num-badge">3</div>
+      <div class="card-big-label">เวลาใช้ AI ควรทำอย่างไร?</div>
+      <div class="card-content">วงจร <strong style="color:var(--coral);">Ask → Assess → Verify → Apply</strong> สอนเด็กให้ใช้ AI อย่างมีวิจารณญาณ ไม่ใช่ถามแล้วเชื่อ</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 9. 7 CAPABILITIES OVERVIEW ============= -->
+<section id="s9" data-label="09 7 ความสามารถ">
+  <h1 class="slide-title">AI ทำอะไรได้ <span class="accent">— 7 ความสามารถ</span></h1>
+  <div class="cap7-grid">
+    <div class="cap-card"><div class="cap-icon">📝</div><div class="cap-name">ภาษา</div><div class="cap-what">เขียน แปล สรุป ขยาย</div></div>
+    <div class="cap-card"><div class="cap-icon">🧮</div><div class="cap-name">เหตุผล</div><div class="cap-what">อธิบายตรรกะ คิดทีละขั้น</div></div>
+    <div class="cap-card"><div class="cap-icon">💡</div><div class="cap-name">สร้างสรรค์</div><div class="cap-what">แตกไอเดีย เรื่องเล่า</div></div>
+    <div class="cap-card"><div class="cap-icon">💻</div><div class="cap-name">Code</div><div class="cap-what">เขียน/แก้/อธิบายโปรแกรม</div></div>
+    <div class="cap-card"><div class="cap-icon">📊</div><div class="cap-name">วิเคราะห์</div><div class="cap-what">ภาพ/เสียง/วิดีโอ/ตาราง</div></div>
+    <div class="cap-card"><div class="cap-icon">🎭</div><div class="cap-name">Role-play</div><div class="cap-what">สวมบทตัวละคร อาชีพ</div></div>
+    <div class="cap-card"><div class="cap-icon">🔍</div><div class="cap-name">ค้นข้อมูลสด</div><div class="cap-what">ค้นเว็บตอนนี้ (Gemini)</div></div>
+    <div class="cap-card dark"><div class="cap-icon">🎯</div><div class="cap-name">ใช้ร่วมกัน</div><div class="cap-what">ผสม 2-3 ความสามารถได้</div></div>
+  </div>
+</section>
+
+<!-- ============= 10-16. 7 CAPABILITIES DEEP DIVES ============= -->
+<section id="s10" data-label="10 ภาษา">
+  <div class="role-header"><div class="tag">ความสามารถ 1/7</div><h1 class="slide-title">📝 ภาษา</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">เขียน แปล สรุป ขยาย</div>
+      <div class="deep-dive-desc">งานภาษาเกือบทุกชนิด AI ทำได้ดี — แต่เด็กต้อง <strong>อ่านเข้าใจ</strong> ก่อนใช้</div>
+      <div class="tool-chip" style="align-self: flex-start;">Gemini · Claude</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ตัวอย่าง</div>
+      <div class="deep-dive-eg">แปล essay ไทย → อังกฤษ<br><strong>สรุป 10 หน้า → 1 หน้า</strong><br>ขยายประโยค 1 บรรทัด → 1 ย่อหน้า<br>ปรับภาษาเป็นทางการ/กันเอง</div>
+    </div>
+  </div>
+</section>
+
+<section id="s11" data-label="11 เหตุผล">
+  <div class="role-header"><div class="tag">ความสามารถ 2/7</div><h1 class="slide-title">🧮 เหตุผล</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">อธิบายเชิงตรรกะ คิดทีละขั้น</div>
+      <div class="deep-dive-desc">AI อธิบาย "ทำไม" ได้ — แต่ต้องสั่งให้ <strong>คิดทีละขั้น</strong> ไม่ใช่ขอคำตอบตรง</div>
+      <div class="tool-chip" style="align-self: flex-start;">Gemini · Claude</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ตัวอย่าง</div>
+      <div class="deep-dive-eg"><strong>"ทำไมน้ำแข็งลอยน้ำ?"</strong><br>วิเคราะห์บทกวี — ผู้เขียนต้องการสื่ออะไร<br>อธิบายเหตุการณ์ประวัติศาสตร์<br>เปรียบเทียบสองแนวคิด</div>
+    </div>
+  </div>
+</section>
+
+<section id="s12" data-label="12 สร้างสรรค์">
+  <div class="role-header"><div class="tag">ความสามารถ 3/7</div><h1 class="slide-title">💡 สร้างสรรค์</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">แตกไอเดีย เรื่องเล่า มุมใหม่</div>
+      <div class="deep-dive-desc">ใช้ AI <strong>แตกปริมาณ</strong> แล้วให้เด็กเป็นคน <strong>เลือก</strong> — อย่ายอมรับอันเดียว</div>
+      <div class="tool-chip" style="align-self: flex-start;">Gemini</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ตัวอย่าง</div>
+      <div class="deep-dive-eg"><strong>20 หัวข้อโปรเจกต์</strong> วิทยาศาสตร์<br>15 มุมเรียงความ "ความกตัญญู"<br>เรื่องสั้นจากคำ 3 คำ<br>แนวคิดสิ่งประดิษฐ์จากขวดพลาสติก</div>
+    </div>
+  </div>
+</section>
+
+<section id="s13" data-label="13 Code">
+  <div class="role-header"><div class="tag">ความสามารถ 4/7</div><h1 class="slide-title">💻 Code</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">เขียน แก้ อธิบายโปรแกรม</div>
+      <div class="deep-dive-desc">เด็กสร้างเครื่องมือเองได้ — <strong>ครูไม่ต้องเป็นโปรแกรมเมอร์</strong> ก็ตรวจได้ถ้าให้ AI อธิบาย</div>
+      <div class="tool-chip" style="align-self: flex-start;">Gemini · Claude</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ตัวอย่าง</div>
+      <div class="deep-dive-eg">Python คำนวณเกรด<br><strong>เว็บ quiz HTML</strong> สำหรับทบทวน<br>แก้ bug โปรเจกต์เด็ก<br>อธิบายโค้ดที่อ่านไม่ออก</div>
+    </div>
+  </div>
+</section>
+
+<section id="s14" data-label="14 วิเคราะห์">
+  <div class="role-header"><div class="tag">ความสามารถ 5/7</div><h1 class="slide-title">📊 วิเคราะห์ Multimodal</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">รับภาพ เสียง วิดีโอ ตาราง</div>
+      <div class="deep-dive-desc">AI ยุคใหม่ <strong>ไม่ใช่แค่ข้อความ</strong> — ถ่ายรูปส่งได้เลย</div>
+      <div class="tool-chip" style="align-self: flex-start;">Gemini (ดีที่สุด)</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ตัวอย่าง</div>
+      <div class="deep-dive-eg">ถ่ายรูปโจทย์เลข → <strong>อธิบายทีละขั้น</strong><br>วิเคราะห์กราฟสถิติ<br>ถอดเลกเชอร์จาก audio<br>สรุปคลิป YouTube (NotebookLM)</div>
+    </div>
+  </div>
+</section>
+
+<section id="s15" data-label="15 Role-play">
+  <div class="role-header"><div class="tag">ความสามารถ 6/7</div><h1 class="slide-title">🎭 Role-play</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">สวมบทตัวละคร อาชีพ ผู้เชี่ยวชาญ</div>
+      <div class="deep-dive-desc">พลัง "สวมบท" คือหัวใจของ <strong>5 บทบาท</strong> ที่จะเรียนใน Block 2</div>
+      <div class="tool-chip" style="align-self: flex-start;">Gemini · Claude</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ตัวอย่าง</div>
+      <div class="deep-dive-eg">คุยกับ <strong>ไอน์สไตน์</strong> เรื่อง relativity<br>จำลอง HR สัมภาษณ์งาน<br>รับบทครูภาษาไทยดุๆ วิจารณ์เรียงความ<br>เป็นฝั่งตรงข้าม debate</div>
+    </div>
+  </div>
+</section>
+
+<section id="s16" data-label="16 ค้นข้อมูลสด">
+  <div class="role-header"><div class="tag">ความสามารถ 7/7</div><h1 class="slide-title">🔍 ค้นข้อมูลสด</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">ค้นเว็บตอนนี้ ข้อมูลล่าสุด</div>
+      <div class="deep-dive-desc">Gemini ค้นเว็บได้ — <strong>Claude ไม่ได้</strong> (ใช้ Gemini สำหรับข่าว สถิติล่าสุด)</div>
+      <div class="tool-chip" style="align-self: flex-start;">Gemini เท่านั้น</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ตัวอย่าง</div>
+      <div class="deep-dive-eg">ราคาหุ้น Apple <strong>ตอนนี้</strong><br>ผู้ได้รับ Nobel 2025<br>ข่าวการเมืองล่าสุด<br>สถิติประชากรไทยปี 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 17. 3 DEMOS ============= -->
+<section id="s17" data-label="17 Demo 3 เรื่อง">
+  <div class="eyebrow">Live Demo ใน Block 1</div>
+  <h1 class="slide-title">3 Demo ให้ครูเห็นของจริง</h1>
+  <div class="tools-grid" style="margin-top: 20px;">
+    <div class="tool-card">
+      <div class="tool-name" style="font-size: 36px;">Demo 1</div>
+      <div class="card-big-label" style="font-size: 28px;">Gemini Voice Mode</div>
+      <div class="tool-desc">คุยภาษาอังกฤษแบบ real-time</div>
+      <ul><li>เด็กฝึกภาษาได้ 24/7</li><li>ไม่ต้องจ้างครูติว</li><li>ไม่เสียหน้าเวลาพูดผิด</li></ul>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name" style="font-size: 36px;">Demo 2</div>
+      <div class="card-big-label" style="font-size: 28px;">NotebookLM Podcast</div>
+      <div class="tool-desc">ทำ podcast จากหนังสือใน 3 นาที</div>
+      <ul><li>2 คนคุยกันเป็นธรรมชาติ</li><li>assignment แบบเดิมอาจไม่เวิร์ก</li><li>เด็กฟังขณะเดินทาง</li></ul>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name" style="font-size: 36px;">Demo 3</div>
+      <div class="card-big-label" style="font-size: 28px;">Gemini รับภาพโจทย์เลข</div>
+      <div class="tool-desc">ถ่ายรูป → อธิบายทีละขั้น</div>
+      <ul><li>เด็กได้ tutor ส่วนตัวฟรี</li><li>ทำได้ทุกเวลา</li><li>ตรงกับวิธีคิดแต่ละคน</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 18. SECTION LIMITATIONS ============= -->
+<section id="s18" class="section-slide" data-label="18 Section Limitations">
+  <div class="section-label">Block 1 (ต่อ) · 7 จุดอ่อน</div>
+  <h1>AI ไม่ได้<br>รู้ทุกอย่าง — <span>ต้องระวัง</span></h1>
+  <div class="section-sub">สอนเด็กให้ <strong style="color:var(--coral);">ตระหนัก</strong> — ไม่ใช่ห้ามใช้ ไม่ใช่เชื่อหมดใจ</div>
+</section>
+
+<!-- ============= 19. 7 WEAKNESSES OVERVIEW ============= -->
+<section id="s19" data-label="19 7 จุดอ่อน">
+  <h1 class="slide-title">AI ทำไม่ได้ <span class="accent">— 7 จุดอ่อน</span></h1>
+  <div class="weak-grid">
+    <div class="weak-card"><div class="weak-icon">🎭</div><div class="weak-name">Hallucination</div><div class="weak-risk">แต่งข้อมูลเนียน</div></div>
+    <div class="weak-card"><div class="weak-icon">📅</div><div class="weak-name">Knowledge Cutoff</div><div class="weak-risk">ไม่รู้เหตุการณ์ใหม่</div></div>
+    <div class="weak-card"><div class="weak-icon">🔢</div><div class="weak-name">Math &amp; Logic</div><div class="weak-risk">เลขซับซ้อน มั่ว</div></div>
+    <div class="weak-card"><div class="weak-icon">⚖️</div><div class="weak-name">Bias</div><div class="weak-risk">อคติข้อมูลเทรน</div></div>
+    <div class="weak-card"><div class="weak-icon">🤖</div><div class="weak-name">ไม่มีความรู้สึกจริง</div><div class="weak-risk">ไม่เข้าใจมนุษย์</div></div>
+    <div class="weak-card"><div class="weak-icon">🧠</div><div class="weak-name">Memory</div><div class="weak-risk">ลืมเรื่องคุยไปนาน</div></div>
+    <div class="weak-card"><div class="weak-icon">🔐</div><div class="weak-name">Privacy</div><div class="weak-risk">ข้อมูลอาจถูกเก็บ</div></div>
+    <div class="weak-card" style="background: var(--coral); border-color: transparent; color: var(--white);"><div class="weak-icon">🎯</div><div class="weak-name" style="color: var(--white);">สอนเด็กตระหนัก</div><div class="weak-risk" style="color: rgba(255,255,255,0.85);">ไม่ใช่ห้ามใช้</div></div>
+  </div>
+</section>
+
+<!-- ============= 20-26. 7 WEAKNESSES DEEP DIVES ============= -->
+<section id="s20" class="weak-slide" data-label="20 Hallucination">
+  <div class="role-header"><div class="tag">จุดอ่อน 1/7</div><h1 class="slide-title">🎭 Hallucination</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">AI แต่งข้อมูลเนียน</div>
+      <div class="deep-dive-desc">AI ตอบเหมือนรู้จริง แม้ไม่รู้ก็ "ปั้น" คำตอบให้ดูน่าเชื่อถือ<br>ชื่อคน สถิติ เลขอ้างอิง — แต่งได้หมด</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">วิธีป้องกัน</div>
+      <ul class="check-list">
+        <li><strong>เช็คแหล่งจริง</strong> ทุกครั้งที่ได้ชื่อคน สถิติ ปีเหตุการณ์</li>
+        <li>ถาม AI <strong>"มั่นใจแค่ไหน?"</strong></li>
+        <li>Cross-check 2-3 แหล่ง</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s21" class="weak-slide" data-label="21 Knowledge Cutoff">
+  <div class="role-header"><div class="tag">จุดอ่อน 2/7</div><h1 class="slide-title">📅 Knowledge Cutoff</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">AI ไม่รู้เหตุการณ์หลังวันตัด</div>
+      <div class="deep-dive-desc">Claude ถูกเทรนจนถึงวันหนึ่ง แล้วตัด — เรื่องหลังจากนั้นไม่รู้<br>Gemini มี Search แต่ยังเสี่ยงเอาข้อมูลเก่ามาตอบ</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">วิธีป้องกัน</div>
+      <ul class="check-list">
+        <li>เรื่องล่าสุด → ใช้ <strong>Gemini</strong> แทน Claude</li>
+        <li>ระบุปีให้ชัด: "ข้อมูลปี 2025"</li>
+        <li>ถาม "คำตอบนี้ใช้ข้อมูลจากปีไหน?"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s22" class="weak-slide" data-label="22 Math Logic">
+  <div class="role-header"><div class="tag">จุดอ่อน 3/7</div><h1 class="slide-title">🔢 Math &amp; Logic</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">โจทย์เลขซับซ้อน มั่วได้</div>
+      <div class="deep-dive-desc">AI เก่งภาษา ไม่เก่ง "คิดเลข" เสมอไป — เลขยาวๆ ตรรกะซ้อนหลายชั้น ผิดได้</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">วิธีป้องกัน</div>
+      <ul class="check-list">
+        <li>สั่ง <strong>"คิดทีละขั้น"</strong> ไม่ให้รีบตอบ</li>
+        <li>ตรวจซ้ำด้วยเครื่องคิดเลขจริง</li>
+        <li>ถาม AI ว่า "เช็คคำตอบให้ด้วย"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s23" class="weak-slide" data-label="23 Bias">
+  <div class="role-header"><div class="tag">จุดอ่อน 4/7</div><h1 class="slide-title">⚖️ Bias</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">อคติจากข้อมูลเทรน</div>
+      <div class="deep-dive-desc">ข้อมูลเทรนส่วนใหญ่เป็น <strong>ภาษาอังกฤษและมุมมองตะวันตก</strong> — ข้อมูลไทย/เอเชียอาจขาด หรือมุมมองเอียง</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">วิธีป้องกัน</div>
+      <ul class="check-list">
+        <li>ถาม <strong>หลายมุมมอง</strong> ไม่ใช่ถามครั้งเดียว</li>
+        <li>Role-play ฝั่งตรงข้าม</li>
+        <li>เทียบกับแหล่งข้อมูลไทย</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s24" class="weak-slide" data-label="24 ไม่มีความรู้สึก">
+  <div class="role-header"><div class="tag">จุดอ่อน 5/7</div><h1 class="slide-title">🤖 ไม่มีความรู้สึกจริง</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">AI ไม่เข้าใจแบบมนุษย์</div>
+      <div class="deep-dive-desc">AI "ทำท่า" เข้าใจความรู้สึกได้ แต่ <strong>ไม่ใช่เพื่อนจริง</strong><br>เรื่องซึมเศร้า ปัญหาครอบครัว ไม่ควรพึ่ง AI</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">วิธีป้องกัน</div>
+      <ul class="check-list">
+        <li>เรื่องอารมณ์ → <strong>ปรึกษาคนจริง</strong> (ครู แนะแนว ผู้ปกครอง)</li>
+        <li>AI ช่วย reflect แต่ไม่ใช่ therapist</li>
+        <li>สอนเด็กแยก "เพื่อนจริง" กับ "เพื่อน AI"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s25" class="weak-slide" data-label="25 Memory">
+  <div class="role-header"><div class="tag">จุดอ่อน 6/7</div><h1 class="slide-title">🧠 Memory</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">ลืมเรื่องที่คุยไปนาน</div>
+      <div class="deep-dive-desc">Chat ยาวๆ AI อาจลืมส่วนต้น — หรือสับสนกับเรื่องอื่น<br>ไม่ใช่ทุก AI จะจำได้ข้ามวัน</div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">วิธีป้องกัน</div>
+      <ul class="check-list">
+        <li>เตือน AI เรื่องที่คุยก่อน</li>
+        <li>เริ่ม chat ใหม่ถ้าเปลี่ยนหัวข้อ</li>
+        <li>สรุป context ส่งซ้ำเป็นระยะ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s26" class="weak-slide" data-label="26 Privacy">
+  <div class="role-header"><div class="tag">จุดอ่อน 7/7</div><h1 class="slide-title">🔐 Privacy</h1></div>
+  <div class="deep-dive">
+    <div class="deep-dive-left">
+      <div class="deep-dive-head">ข้อมูลอาจถูกเก็บ</div>
+      <div class="deep-dive-desc">บริษัท AI อาจเก็บข้อความที่คุย — ข้อมูลส่วนตัวเด็ก <strong>ไม่ควรพิมพ์เข้าไป</strong></div>
+    </div>
+    <div class="deep-dive-right">
+      <div class="deep-dive-eg-label">ห้ามเด็ดขาด</div>
+      <ul class="check-list">
+        <li>ชื่อ-นามสกุลจริง</li>
+        <li><strong>เลขบัตรประชาชน</strong></li>
+        <li>รูปบัตร รูปใบเสร็จ</li>
+        <li>ข้อมูลสุขภาพ</li>
+        <li>ข้อมูลการเงินครอบครัว</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CYCLE INTRO ============= -->
+<section id="s28" data-label="28 วงจรใช้ AI">
+  <div class="eyebrow">Block 1 — สรุป</div>
+  <h1 class="slide-title">วงจรใช้ AI อย่างฉลาด</h1>
+  <div class="slide-sub">สอนเด็กทุกครั้งที่ใช้ AI — <strong>ไม่ใช่ถามแล้วเชื่อ</strong></div>
+  <div class="cycle-4">
+    <div class="cycle-step"><div class="step-num">ขั้นที่ 1</div><div class="step-name">Ask</div><div class="card-content">เขียน prompt ดี</div></div>
+    <div class="cycle-step"><div class="step-num">ขั้นที่ 2</div><div class="step-name">Assess</div><div class="card-content">ประเมินคำตอบ</div></div>
+    <div class="cycle-step"><div class="step-num">ขั้นที่ 3</div><div class="step-name">Verify</div><div class="card-content">ตรวจสอบแหล่งอื่น</div></div>
+    <div class="cycle-step"><div class="step-num">ขั้นที่ 4</div><div class="step-name">Apply</div><div class="card-content">เอาไปใช้อย่างเข้าใจ</div></div>
+  </div>
+</section>
+
+<!-- ============= 29. ASK ============= -->
+<section id="s29" data-label="29 Ask">
+  <div class="role-header"><div class="tag">ขั้นที่ 1 / 4</div><h1 class="slide-title">Ask <span class="accent">— เขียน prompt ดี</span></h1></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-big-label">4 องค์ประกอบของ prompt ดี</div>
+      <ul class="check-list">
+        <li><strong>Context ชัด</strong> — เป็นใคร ระดับไหน ข้อจำกัดอะไร</li>
+        <li><strong>ระบุบทบาท</strong> AI — รับบทครู โค้ช ฝ่ายตรงข้าม</li>
+        <li><strong>บอกเป้าหมาย</strong> — อยากได้อะไร เพื่ออะไร</li>
+        <li><strong>บอก format</strong> — bullet? ตาราง? จำนวนกี่ข้อ?</li>
+      </ul>
+    </div>
+    <div class="card" style="background: var(--bg-dark); color: var(--white);">
+      <div class="card-big-label" style="color: var(--coral);">ตัวอย่าง Prompt ดี</div>
+      <div class="prompt-box" style="background: transparent; padding: 0;">ฉันเป็น <strong>ม.3</strong> ทำโปรเจกต์วิทย์<br>หัวข้อ "สิ่งแวดล้อม" <strong>งบ 500 บาท เวลา 1 เดือน</strong><br><br><strong>รับบทครูวิทย์ที่ปรึกษาโปรเจกต์</strong><br>ขอ <strong>20 ไอเดีย</strong><br>format: ชื่อ | คำถามวิจัย | วิธีทดลอง | ยาก 1-5</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 30. ASSESS ============= -->
+<section id="s30" data-label="30 Assess">
+  <div class="role-header"><div class="tag">ขั้นที่ 2 / 4</div><h1 class="slide-title">Assess <span class="accent">— ประเมินคำตอบ</span></h1></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-big-label">3 คำถามก่อนเชื่อ</div>
+      <ul class="check-list">
+        <li><strong>ตรงคำถามไหม?</strong> — AI ตอบตรงประเด็นที่ถามหรือนอกเรื่อง</li>
+        <li><strong>มีจุดสงสัยไหม?</strong> — ชื่อคน ตัวเลข สถานที่ที่ไม่คุ้น</li>
+        <li><strong>สมเหตุสมผลไหม?</strong> — ฟังเข้าท่าหรือแปลกๆ</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-big-label">สัญญาณที่ต้องระวัง</div>
+      <ul class="dash-list">
+        <li>AI ตอบมั่นใจเกินไปในเรื่องที่ซับซ้อน</li>
+        <li>มี "ชื่อเฉพาะ" เยอะผิดปกติ</li>
+        <li>ตัวเลขเยอะ ไม่มีแหล่งอ้างอิง</li>
+        <li>ข้อมูลที่ขัดกับที่ตัวเองรู้</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 31. VERIFY ============= -->
+<section id="s31" data-label="31 Verify">
+  <div class="role-header"><div class="tag">ขั้นที่ 3 / 4</div><h1 class="slide-title">Verify <span class="accent">— ตรวจแหล่งอื่น</span></h1></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-big-label">วิธีตรวจ</div>
+      <ul class="check-list">
+        <li><strong>Google</strong> หาชื่อคน สถิติ ปีเหตุการณ์</li>
+        <li><strong>ถามคนที่รู้จริง</strong> — ครูในสาขา ผู้ใหญ่ ผู้เชี่ยวชาญ</li>
+        <li><strong>เช็คตำรา</strong> ที่น่าเชื่อถือ</li>
+        <li><strong>คิดเอง</strong> — ตรรกะเข้าท่าไหม</li>
+      </ul>
+    </div>
+    <div class="card" style="background: var(--coral); color: var(--white);">
+      <div class="card-big-label" style="color: var(--white);">กฎง่ายๆ สำหรับเด็ก</div>
+      <div class="card-content" style="font-size: 32px; color: var(--white); line-height: 1.5;">"ถ้าจะ <strong>อ้างอิง</strong> ในงานเด็ก<br>ต้อง <strong>เช็คแหล่งจริง</strong> ก่อน<br>ไม่ยอมรับแค่ AI บอกว่ามี"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 32. APPLY ============= -->
+<section id="s32" data-label="32 Apply">
+  <div class="role-header"><div class="tag">ขั้นที่ 4 / 4</div><h1 class="slide-title">Apply <span class="accent">— นำไปใช้</span></h1></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-big-label">3 เงื่อนไขก่อนใช้</div>
+      <ul class="check-list">
+        <li><strong>เข้าใจก่อน</strong> — ถ้าอธิบายไม่ได้ = ยังไม่พร้อม</li>
+        <li><strong>สรุปเป็นคำตัวเอง</strong> — ไม่ลอก AI ตรงๆ</li>
+        <li><strong>บอกได้ว่าใช้ AI ช่วยอะไร</strong> — โปร่งใสกับครู</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-big-label">หลักการสำคัญ</div>
+      <div class="card-content" style="font-size: 30px; line-height: 1.55;">AI เป็น <strong style="color: var(--coral);">เครื่องเร่งการเรียนรู้</strong><br>ไม่ใช่ <strong style="color: var(--coral);">ตัวแทนการคิด</strong><br><br>ถ้าเด็กส่งงานที่ <strong>ไม่เข้าใจ</strong><br>= ไม่ได้เรียน แค่ส่ง</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 33. SECTION BLOCK 2 ============= -->
+<section id="s33" class="section-slide" data-label="33 Section Block 2">
+  <div class="section-label">Block 2 · 10:25 – 11:55 · หัวใจ Workshop</div>
+  <h1><span>5 บทบาท</span>ของ AI<br>ที่ครูต้องรู้</h1>
+  <div class="section-sub">AI เหมือนมีดสวิส — ใช้ต่างแบบ ได้ผลต่างกัน<br>ครูต้องรู้ 5 บทบาทนี้เพื่อสอนเด็กได้ถูกต้อง</div>
+</section>
+
+<!-- ============= 34. 5 ROLES OVERVIEW ============= -->
+<section id="s34" data-label="34 ภาพรวม 5 บทบาท">
+  <h1 class="slide-title">ภาพรวม <span class="accent">5 บทบาทของ AI</span></h1>
+  <div class="roles-list">
+    <div class="role-row"><div class="role-num-big">1</div><div class="role-name">🧠 Brainstorming</div><div class="role-when">เด็กติด "ไม่รู้จะเขียนอะไร" / หาหัวข้อโปรเจกต์ / เรียงความ</div><div class="role-tool">Gemini</div></div>
+    <div class="role-row"><div class="role-num-big">2</div><div class="role-name">⚔️ Debate</div><div class="role-when">ฝึก critical thinking / เตรียมโต้วาที / เขียน argument</div><div class="role-tool">Gemini</div></div>
+    <div class="role-row"><div class="role-num-big">3</div><div class="role-name">🔍 Criticizer</div><div class="role-when">หลังเขียนเรียงความ / ทำ presentation / โปรเจกต์</div><div class="role-tool">Claude · Gemini</div></div>
+    <div class="role-row"><div class="role-num-big">4</div><div class="role-name">👨‍🏫 Private Tutor</div><div class="role-when">เรียนเรื่องใหม่ / ติวก่อนสอบ / เข้าใจไม่แตก</div><div class="role-tool">Gemini · NotebookLM</div></div>
+    <div class="role-row"><div class="role-num-big">5</div><div class="role-name">🤝 Learning Partner</div><div class="role-when">ทำงานกลุ่ม / ฝึกต่อเนื่อง / สะท้อนคิด / ตั้งเป้า</div><div class="role-tool">Gemini · Claude</div></div>
+  </div>
+</section>
+
+<!-- ============= ROLE 1 BRAINSTORMING (35-38) ============= -->
+<section id="s35" class="section-slide" data-label="35 Role 1 intro">
+  <div class="section-label">บทบาทที่ 1 / 5</div>
+  <h1>🧠 AI for <span>Brainstorming</span></h1>
+  <div class="section-sub"><strong style="color:var(--coral);">เพื่อนแตกไอเดีย</strong> — ใช้เมื่อเด็กติด "ไม่รู้จะเขียนอะไร"</div>
+</section>
+
+<section id="s36" data-label="36 Brainstorm หลักการ">
+  <div class="role-header"><div class="tag">บทบาท 1 · หลักการ</div><h1 class="slide-title">🧠 Brainstorming</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">หลักการสำคัญ 4 ข้อ</div>
+      <ul class="check-list">
+        <li>ขอ <strong>"ปริมาณ"</strong> ก่อน (20 ไอเดีย) ไม่ใช่ 1 ไอเดียแล้วใช้เลย</li>
+        <li>เด็กเป็นคน <strong>คัดเลือก</strong> เอง</li>
+        <li>Build on ไอเดียที่สนใจ — ไม่รับครั้งเดียวจบ</li>
+        <li>ระบุ context ชัด: วิชา ระดับ งบ เวลา</li>
+      </ul>
+    </div>
+    <div class="compare-split" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="compare-bad">
+        <div class="compare-header">❌ Bad Pattern</div>
+        <div class="compare-body">"ช่วยหาหัวข้อโปรเจกต์" → ได้ 1 อัน ใช้เลย = <strong>เด็กไม่ได้คิดเอง</strong></div>
+      </div>
+      <div class="compare-good">
+        <div class="compare-header">✅ Good Pattern</div>
+        <div class="compare-body">ระบุ context + ขอ 20 + เทียบ + <strong>เลือกเอง</strong> = เด็กได้ฝึกคิด</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s37" data-label="37 Brainstorm prompts">
+  <div class="role-header"><div class="tag">บทบาท 1 · Prompts</div><h1 class="slide-title">Prompt Templates</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">▶ โปรเจกต์วิทย์</div>
+      <div class="prompt-box">ฉันเป็น ม.3 ต้องทำโปรเจกต์วิทย์<br>"สิ่งแวดล้อม" งบ 500 บาท<br><br>ขอ <strong>20 ไอเดีย</strong>:<br>— ทำได้ใน 1 เดือน<br>— เก็บข้อมูลเองได้<br>— มีการทดลองจริง<br><br>format: ชื่อ | คำถาม | วิธีทดลอง | ยาก 1-5</div>
+    </div>
+    <div class="card">
+      <div class="card-label">▶ เรียงความ "ไม่โหล"</div>
+      <div class="prompt-box">ต้องเขียนเรียงความ<br>"ความกตัญญู" 500 คำ<br><br>ขอ <strong>15 มุมมอง</strong>ที่ไม่โหล:<br>— หลีกเลี่ยงความซ้ำซาก<br>— ตั้งคำถาม/สร้างความขัดแย้งได้<br>— มีตัวอย่างจริง<br><br>format: thesis | ประเด็นย่อย 3 ข้อ</div>
+    </div>
+  </div>
+</section>
+
+<section id="s38" data-label="38 Brainstorm ขั้นตอน">
+  <div class="role-header"><div class="tag">บทบาท 1 · ขั้นตอน</div><h1 class="slide-title">ขั้นตอน &amp; ผลลัพธ์</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">5 ขั้นตอน</div>
+      <ol class="act-steps" style="color: var(--text);">
+        <li><span class="n" style="color: var(--coral);">1.</span>บอก context (วิชา/ระดับ/ข้อจำกัด)</li>
+        <li><span class="n" style="color: var(--coral);">2.</span>ขอ 20 ไอเดีย (ไม่ใช่ 1)</li>
+        <li><span class="n" style="color: var(--coral);">3.</span>อ่านเทียบ เลือก 3 ที่ชอบ</li>
+        <li><span class="n" style="color: var(--coral);">4.</span>ขอ AI ขยายแต่ละอัน</li>
+        <li><span class="n" style="color: var(--coral);">5.</span>ตัดสินใจเลือกเองอันสุดท้าย</li>
+      </ol>
+    </div>
+    <div class="card" style="background: var(--coral); color: var(--white);">
+      <div class="card-label" style="color: rgba(255,255,255,0.85);">✨ ผลลัพธ์ที่เด็กได้</div>
+      <div style="font-size: 36px; line-height: 1.4; margin-top: 12px;">เด็กได้ <strong>20 ไอเดีย</strong>เทียบกัน<br>+ ได้เลือกเอง<br>+ มั่นใจในตัดสินใจ<br>+ ฝึกกระบวนการคิดที่จริงจัง</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ROLE 2 DEBATE (39-42) ============= -->
+<section id="s39" class="section-slide" data-label="39 Role 2 intro">
+  <div class="section-label">บทบาทที่ 2 / 5</div>
+  <h1>⚔️ AI for <span>Debate</span></h1>
+  <div class="section-sub"><strong style="color:var(--coral);">คู่ฝึกโต้แย้ง</strong> — ฝึก critical thinking ไม่ใช่ให้ AI ยอมตามเรา</div>
+</section>
+
+<section id="s40" data-label="40 Debate หลักการ">
+  <div class="role-header"><div class="tag">บทบาท 2 · หลักการ</div><h1 class="slide-title">⚔️ Debate</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">หลักการสำคัญ</div>
+      <ul class="check-list">
+        <li>AI เป็น <strong>"ฝั่งตรงข้าม"</strong> ไม่ใช่ยอมตามเรา</li>
+        <li>ฝึกทั้ง <strong>โจมตี</strong> และ <strong>ป้องกัน</strong> argument</li>
+        <li>ไม่ใช่แค่ "ข้อดีข้อเสีย" แต่โต้ตอบจริง</li>
+        <li>ใช้ข้อมูลจริง ไม่ใช่ความรู้สึก</li>
+      </ul>
+    </div>
+    <div class="compare-split" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="compare-bad">
+        <div class="compare-header">❌ Bad</div>
+        <div class="compare-body">"ข้อดีข้อเสียมือถือในโรงเรียน" → ได้ list จำๆ <strong>ไม่ได้ฝึกคิด</strong></div>
+      </div>
+      <div class="compare-good">
+        <div class="compare-header">✅ Good</div>
+        <div class="compare-body">สั่ง AI รับบทฝ่ายตรงข้าม + โจมตีจริง + โต้กลับได้</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s41" data-label="41 Debate 3 templates">
+  <div class="role-header"><div class="tag">บทบาท 2 · Prompts</div><h1 class="slide-title">3 Prompt Templates</h1></div>
+  <div class="tools-grid">
+    <div class="card">
+      <div class="card-label">Devil's Advocate</div>
+      <div class="prompt-box">ฉันเชื่อ "<strong>[คำกล่าว]</strong>"<br><br>รับบทคนไม่เห็นด้วยอย่างแรง<br>โต้ฉันด้วย 5 เหตุผลหนักแน่น<br>ใช้ข้อมูลจริง<br><br>หลังฉันตอบ โต้กลับ<br>จนฉันบอก "พอ"</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Stress Test</div>
+      <div class="prompt-box">argument ของฉัน: [paste]<br><br>รับบท<strong>กรรมการที่ดุที่สุด</strong>:<br>1. หาจุดอ่อน 3 จุด<br>2. ถามคำถามที่ยาก<br>3. ช่วยเตรียมคำตอบ<br><br>โหดให้เต็มที่</div>
+    </div>
+    <div class="card">
+      <div class="card-label">6 Thinking Hats</div>
+      <div class="prompt-box">หัวข้อ: "[X]"<br><br>วิเคราะห์ <strong>6 Hats</strong>:<br>🤍 ข้อเท็จจริง<br>❤️ อารมณ์ · 🖤 เสี่ยง<br>💛 ข้อดี · 💚 ไอเดียใหม่<br>💙 ภาพรวม<br><br>แต่ละมุม 3 ประเด็น</div>
+    </div>
+  </div>
+</section>
+
+<section id="s42" data-label="42 Debate ขั้นตอน">
+  <div class="role-header"><div class="tag">บทบาท 2 · ขั้นตอน</div><h1 class="slide-title">ขั้นตอน &amp; ผลลัพธ์</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">5 ขั้นตอน</div>
+      <ol class="act-steps" style="color: var(--text);">
+        <li><span class="n" style="color: var(--coral);">1.</span>ระบุจุดยืนตัวเองให้ชัด</li>
+        <li><span class="n" style="color: var(--coral);">2.</span>สั่ง AI รับบทฝ่ายตรงข้าม</li>
+        <li><span class="n" style="color: var(--coral);">3.</span>AI โจมตี → เด็กโต้ → AI โจมตีอีก (วน)</li>
+        <li><span class="n" style="color: var(--coral);">4.</span>สรุปว่า argument แข็งขึ้นตรงไหน</li>
+        <li><span class="n" style="color: var(--coral);">5.</span>นำไปใช้เขียน/พูดจริง</li>
+      </ol>
+    </div>
+    <div class="card" style="background: var(--coral); color: var(--white);">
+      <div class="card-label" style="color: rgba(255,255,255,0.85);">✨ ผลลัพธ์</div>
+      <div style="font-size: 36px; line-height: 1.4; margin-top: 12px;">เด็กเห็น <strong>จุดอ่อน</strong>ใน argument<br>+ เตรียมคำตอบล่วงหน้า<br>+ ฝึก critical thinking จริง<br>+ ไม่กลัวการถูกค้าน</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= LIVE DEBATE ARENA (43-44) ============= -->
+<section id="s43" class="coral-slide" data-label="43 Activity Live Debate Arena setup">
+  <div class="eyebrow" style="color: rgba(255,255,255,0.85);">Activity · 30 นาที</div>
+  <h1 class="slide-title" style="color: var(--white); font-size: 84px;">⚔️ Live Debate Arena</h1>
+  <div class="act-grid">
+    <div class="act-card">
+      <div class="act-card-title">ขั้นตอน</div>
+      <ol class="act-steps">
+        <li><span class="n">0–5'</span>แบ่ง 2 ทีม · สุ่มฝ่ายเสนอ/ค้าน<br><span style="font-size:24px;opacity:0.8;">หัวข้อ: "โรงเรียนควรให้เด็กใช้ AI ทำการบ้านอิสระ"</span></li>
+        <li><span class="n">5–15'</span>ใช้ Gemini เป็น devil's advocate<br><span style="font-size:24px;opacity:0.8;">เตรียม 3 ประเด็น + คำตอบล่วงหน้า</span></li>
+        <li><span class="n">15–25'</span>Live Debate 10 นาที<br><span style="font-size:24px;opacity:0.8;">เปิด 2' × 2 · โต้ 1.5' × 2 · ปิด 1.5' × 2</span></li>
+        <li><span class="n">25–30'</span>Debrief</li>
+      </ol>
+    </div>
+    <div class="act-card">
+      <div class="act-card-title">เป้าหมาย</div>
+      <div style="font-size: 28px; line-height: 1.55; margin-bottom: 16px;">ครูเห็นว่า AI <strong>โต้แย้งได้จริง</strong> ไม่ยอมตาม + เห็นว่าเด็กจะฝึก critical thinking จริงถ้าใช้เป็น</div>
+      <div class="act-tip">
+        🔧 <strong>อุปกรณ์:</strong> Laptop 1 เครื่อง/ทีม + Gemini + stopwatch<br>
+        🎯 <strong>เคล็ดลับ:</strong> บังคับใช้ข้อมูลจริง ไม่ใช่ความรู้สึก
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s44" data-label="44 Debate Debrief">
+  <div class="eyebrow">หลัง Activity</div>
+  <h1 class="slide-title">Debrief · Live Debate Arena</h1>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-big-label">4 คำถามคุยต่อ</div>
+      <ul class="check-list">
+        <li>ทีมไหนชนะ? (โหวตจากห้อง)</li>
+        <li>Argument อันไหน <strong>มาจาก AI</strong>?</li>
+        <li>AI ช่วยจุดไหน? พลาดจุดไหน?</li>
+        <li>ถ้าให้เด็กใช้ จะตั้งกฎอะไร?</li>
+      </ul>
+    </div>
+    <div class="card" style="background: var(--bg-dark); color: var(--white);">
+      <div class="card-big-label" style="color: var(--coral);">💡 ทำไมใช้ได้ผล</div>
+      <div style="font-size: 30px; line-height: 1.55; color: rgba(255,255,255,0.9);">ครูเห็นกับตาว่า AI <strong style="color: var(--coral);">โต้ได้จริง</strong><br>ไม่ยอมตาม — พอเอาไปให้เด็กใช้ ครูจะมั่นใจว่ามันเป็น <strong style="color: var(--coral);">เครื่องฝึกคิด</strong> ไม่ใช่เครื่องลอก</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ROLE 3 CRITICIZER (45-48) ============= -->
+<section id="s45" class="section-slide" data-label="45 Role 3 intro">
+  <div class="section-label">บทบาทที่ 3 / 5</div>
+  <h1>🔍 AI as <span>Criticizer</span></h1>
+  <div class="section-sub"><strong style="color:var(--coral);">โค้ชวิจารณ์งาน</strong> — ให้ AI "ชี้จุด" ไม่ใช่ "แก้ให้"</div>
+</section>
+
+<section id="s46" data-label="46 Criticizer หลักการ">
+  <div class="role-header"><div class="tag">บทบาท 3 · หลักการ</div><h1 class="slide-title">🔍 Criticizer</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">หลักการสำคัญ</div>
+      <ul class="check-list">
+        <li>ให้ AI <strong>"วิจารณ์"</strong> ไม่ใช่ <strong>"แก้ให้"</strong></li>
+        <li>ฝึกเด็กไม่กลัวการถูกวิจารณ์</li>
+        <li>เด็กตัดสินใจเองว่าจะแก้ตามไหม</li>
+        <li>สั่ง <strong>⚠️ "อย่าแก้ให้"</strong> ทุกครั้ง</li>
+      </ul>
+    </div>
+    <div class="compare-split" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="compare-bad">
+        <div class="compare-header">❌ Bad</div>
+        <div class="compare-body">"ช่วยแก้เรียงความ" → AI เขียนใหม่ <strong>เด็กไม่เรียนรู้</strong></div>
+      </div>
+      <div class="compare-good">
+        <div class="compare-header">✅ Good</div>
+        <div class="compare-body">ระบุบทบาท + ด้านที่อยากวิจารณ์ + <strong>ห้ามแก้ให้</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s47" data-label="47 Criticizer Prompts">
+  <div class="role-header"><div class="tag">บทบาท 3 · Prompts</div><h1 class="slide-title">3 Prompt Templates</h1></div>
+  <div class="tools-grid">
+    <div class="card">
+      <div class="card-label">Essay Critic</div>
+      <div class="prompt-box">เรียงความ ม.3 ภาษาไทย:<br>[paste]<br><br>รับบท<strong>ครูภาษาไทย</strong>เข้มงวดจริงใจ<br>วิจารณ์ 5 ด้าน:<br>1. โครงสร้าง<br>2. การให้เหตุผล<br>3. การใช้ภาษา<br>4. ความคิดสร้างสรรค์<br>5. ผลกระทบต่อคนอ่าน<br><br>⚠️ <strong>อย่าแก้ให้</strong></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Presentation Coach</div>
+      <div class="prompt-box">สคริปต์ 10 นาที: [paste]<br><br>รับบท<strong>โค้ช TED Talk</strong><br>วิจารณ์:<br>1. Hook 30 วิแรก<br>2. จังหวะเล่า<br>3. Call to action<br>4. ศัพท์ยาก<br><br>คะแนน 1-10 แต่ละด้าน<br>+ เหตุผล</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Math Work Critic</div>
+      <div class="prompt-box">วิธีทำของฉัน: [paste]<br>คำตอบ: [X]<br><br>รับบท<strong>ติวเตอร์</strong>:<br>1. ถูกไหม ถ้าผิด step ไหน<br>2. ทางคิดสั้นกว่ามีไหม<br>3. โจทย์ยากกว่า 2 ข้อ<br><br>⚠️ <strong>ไม่เฉลย ให้ hint</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="s48" data-label="48 Criticizer ขั้นตอน">
+  <div class="role-header"><div class="tag">บทบาท 3 · ขั้นตอน</div><h1 class="slide-title">ขั้นตอน &amp; ผลลัพธ์</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">5 ขั้นตอน</div>
+      <ol class="act-steps" style="color: var(--text);">
+        <li><span class="n" style="color: var(--coral);">1.</span>ส่งงานเด็ก + ระบุบทบาท + ด้านที่วิจารณ์</li>
+        <li><span class="n" style="color: var(--coral);">2.</span>สั่ง <strong>"อย่าแก้ให้"</strong> เด็ดขาด</li>
+        <li><span class="n" style="color: var(--coral);">3.</span>เด็กอ่าน feedback</li>
+        <li><span class="n" style="color: var(--coral);">4.</span>ตัดสินใจเองแก้จุดไหน</li>
+        <li><span class="n" style="color: var(--coral);">5.</span>ส่งใหม่ให้ AI เทียบก่อน/หลัง</li>
+      </ol>
+    </div>
+    <div class="card" style="background: var(--coral); color: var(--white);">
+      <div class="card-label" style="color: rgba(255,255,255,0.85);">✨ ผลลัพธ์</div>
+      <div style="font-size: 34px; line-height: 1.45; margin-top: 12px;">งาน<strong>พัฒนาขึ้น</strong><br>+ ทักษะสังเกตข้อบกพร่องตัวเอง<br>+ รับ feedback โดยไม่เสียหน้า<br>+ ตัดสินใจแก้เองอย่างมีเหตุผล</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ROLE 4 TUTOR (49-52) ============= -->
+<section id="s49" class="section-slide" data-label="49 Role 4 intro">
+  <div class="section-label">บทบาทที่ 4 / 5</div>
+  <h1>👨‍🏫 AI as <span>Private Tutor</span></h1>
+  <div class="section-sub"><strong style="color:var(--coral);">ครูพิเศษส่วนตัว</strong> — Socratic method · เด็กมีเวลาคิด · ไม่เสียหน้า</div>
+</section>
+
+<section id="s50" data-label="50 Tutor หลักการ">
+  <div class="role-header"><div class="tag">บทบาท 4 · หลักการ</div><h1 class="slide-title">👨‍🏫 Private Tutor</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">หลักการสำคัญ</div>
+      <ul class="check-list">
+        <li>ใช้ <strong>Socratic method</strong> — AI ถามย้อน ไม่บอกตรง</li>
+        <li>ปรับระดับตามความเข้าใจ (ป.5 → ม.6)</li>
+        <li><strong>Scaffold</strong> — จากง่ายไปยาก ทีละขั้น</li>
+        <li>เด็กมีเวลาคิด ไม่เสียหน้าเวลางง</li>
+      </ul>
+    </div>
+    <div class="compare-split" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="compare-bad">
+        <div class="compare-header">❌ Bad</div>
+        <div class="compare-body">"อธิบาย photosynthesis" → AI ร่ายยาว <strong>เด็กไม่เข้าใจ</strong></div>
+      </div>
+      <div class="compare-good">
+        <div class="compare-header">✅ Good</div>
+        <div class="compare-body">Socratic / 3 Levels / Feynman — <strong>มีโต้ตอบ</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s51" data-label="51 Tutor 3 methods">
+  <div class="role-header"><div class="tag">บทบาท 4 · 3 Methods</div><h1 class="slide-title">3 วิธีใช้ Tutor</h1></div>
+  <div class="tools-grid">
+    <div class="card">
+      <div class="card-label">Socratic Tutor</div>
+      <div class="prompt-box">ฉันจะเรียน "<strong>[หัวข้อ]</strong>" ม.[X]<br><br>รับบท<strong>ครู Socratic</strong>:<br>— อย่าบอกตรง<br>— ถามทีละข้อ<br>— ผิด → hint<br>— ถูก → ถามต่อให้ลึก<br><br>เริ่มคำถามพื้นฐานที่สุด</div>
+    </div>
+    <div class="card">
+      <div class="card-label">3 Levels</div>
+      <div class="prompt-box">อธิบาย "<strong>[หัวข้อ]</strong>"<br>3 ระดับ:<br>1. ป.5 เข้าใจ<br>2. ม.3 เข้าใจ<br>3. ม.6 เข้าใจ<br><br>เริ่มระดับ 1<br>ถามฉันเข้าใจไหม<br>เข้าใจแล้วค่อยขึ้น 2</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Feynman</div>
+      <div class="prompt-box">ฉันลองอธิบาย "<strong>[หัวข้อ]</strong>"<br>แบบนี้: [paste]<br><br>รับบท<strong>คนไม่รู้เรื่องนี้</strong>:<br>1. ฟังฉัน ถามถ้างง<br>2. ชี้จุดที่ไม่ชัด<br>3. ชี้จุดที่ผิด<br><br>จบด้วย "เข้าใจ X/10"</div>
+    </div>
+  </div>
+</section>
+
+<section id="s52" data-label="52 Tutor ขั้นตอน">
+  <div class="role-header"><div class="tag">บทบาท 4 · ขั้นตอน</div><h1 class="slide-title">ขั้นตอน &amp; ผลลัพธ์</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">5 ขั้นตอน</div>
+      <ol class="act-steps" style="color: var(--text);">
+        <li><span class="n" style="color: var(--coral);">1.</span>ระบุหัวข้อ + ระดับชั้น</li>
+        <li><span class="n" style="color: var(--coral);">2.</span>เลือก mode: Socratic / 3 Levels / Feynman</li>
+        <li><span class="n" style="color: var(--coral);">3.</span>คุยโต้ตอบ</li>
+        <li><span class="n" style="color: var(--coral);">4.</span>ขอตัวอย่าง/แบบฝึกถ้างง</li>
+        <li><span class="n" style="color: var(--coral);">5.</span>สรุปความเข้าใจด้วยคำตัวเอง</li>
+      </ol>
+    </div>
+    <div class="card" style="background: var(--bg-dark); color: var(--white);">
+      <div class="card-label" style="color: var(--coral);">เครื่องมือที่แนะนำ</div>
+      <div style="font-size: 28px; line-height: 1.55; color: rgba(255,255,255,0.9);">
+        <strong style="color: var(--coral);">Gemini Voice Mode</strong><br>ติวปากเปล่า 24/7<br><br>
+        <strong style="color: var(--coral);">NotebookLM</strong><br>อัปโหลด PDF ตำรา ถามได้พร้อม citation
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TUTOR BATTLE (53-54) ============= -->
+<section id="s53" class="coral-slide" data-label="53 Activity Tutor Battle setup">
+  <div class="eyebrow" style="color: rgba(255,255,255,0.85);">Activity · 25 นาที</div>
+  <h1 class="slide-title" style="color: var(--white); font-size: 84px;">👨‍🏫 Tutor Battle</h1>
+  <div class="act-grid">
+    <div class="act-card">
+      <div class="act-card-title">ขั้นตอน</div>
+      <ol class="act-steps">
+        <li><span class="n">0–3'</span>จับคู่ 2 คน · คนที่ 1 = นักเรียน · คนที่ 2 = ผู้สังเกต<br><span style="font-size:24px;opacity:0.8;">เลือกหัวข้อที่ตัวเอง "ไม่ถนัด"</span></li>
+        <li><span class="n">3–13'</span>รอบ 1 · เรียนกับ Gemini Socratic Tutor</li>
+        <li><span class="n">13–23'</span>รอบ 2 · สลับบทบาท หัวข้อใหม่</li>
+        <li><span class="n">23–25'</span>Debrief คู่</li>
+      </ol>
+    </div>
+    <div class="act-card">
+      <div class="act-card-title">เป้าหมาย</div>
+      <div style="font-size: 28px; line-height: 1.55; margin-bottom: 16px;">ครูเห็นพลัง Socratic AI + <strong>เข้าใจความรู้สึกเด็ก</strong>เวลาเรียนกับ AI</div>
+      <div class="act-tip">
+        🔧 <strong>อุปกรณ์:</strong> Laptop 1 เครื่อง/คู่ + Gemini<br>
+        🎯 <strong>เคล็ดลับ:</strong> เลือกหัวข้อที่ "ไม่ถนัด" จริงๆ — ตอบจริงๆ อย่าเดา
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s54" data-label="54 Tutor Debrief">
+  <div class="eyebrow">หลัง Activity</div>
+  <h1 class="slide-title">Debrief · Tutor Battle</h1>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-big-label">4 คำถามคุยกัน</div>
+      <ul class="check-list">
+        <li>รู้สึกยังไงเวลา AI <strong>ไม่บอกเฉลย</strong>?</li>
+        <li>AI ถามตรงจุดไหม?</li>
+        <li>ถ้าเป็นเด็ก อดทนไหม?</li>
+        <li>ครูเข้ามาช่วยตรงไหนได้?</li>
+      </ul>
+    </div>
+    <div class="card" style="background: var(--bg-dark); color: var(--white);">
+      <div class="card-big-label" style="color: var(--coral);">💡 ทำไมใช้ได้ผล</div>
+      <div style="font-size: 30px; line-height: 1.55; color: rgba(255,255,255,0.9);">ครูต้อง <strong style="color: var(--coral);">"รู้สึกเป็นเด็ก"</strong> ก่อน ถึงจะสอนเด็กได้<br><br>Socratic tutor <strong style="color: var(--coral);">น่าหงุดหงิด</strong>ตอนแรก — แต่ดีต่อการเรียนจริง<br><br>หงุดหงิด = ดี คือสิ่งที่เด็กเจอ</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ROLE 5 PARTNER (55-58) ============= -->
+<section id="s55" class="section-slide" data-label="55 Role 5 intro">
+  <div class="section-label">บทบาทที่ 5 / 5</div>
+  <h1>🤝 AI as <span>Learning Partner</span></h1>
+  <div class="section-sub"><strong style="color:var(--coral);">เพื่อนเรียน 24/7</strong> — คุยแลกเปลี่ยน ไม่ใช่สั่งให้ทำ</div>
+</section>
+
+<section id="s56" data-label="56 Partner หลักการ">
+  <div class="role-header"><div class="tag">บทบาท 5 · หลักการ</div><h1 class="slide-title">🤝 Learning Partner</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">หลักการสำคัญ</div>
+      <ul class="check-list">
+        <li>AI เป็น <strong>"เพื่อนคู่คิด"</strong> ไม่ใช่ครู ไม่ใช่ editor</li>
+        <li>คุยแลกเปลี่ยน ไม่ใช่สั่ง</li>
+        <li>AI <strong>ต้องไม่ยอมตามเสมอ</strong></li>
+        <li>ใช้ต่อเนื่อง หลายวัน หลายสัปดาห์</li>
+      </ul>
+    </div>
+    <div class="compare-split" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="compare-bad">
+        <div class="compare-header">❌ Bad</div>
+        <div class="compare-body">"บอกฉันว่าคิดถูกไหม" → AI เห็นด้วยทุกอย่าง <strong>ไม่ได้สะท้อน</strong></div>
+      </div>
+      <div class="compare-good">
+        <div class="compare-header">✅ Good</div>
+        <div class="compare-body">Study buddy / Accountability / Reflection — <strong>มีโครงสร้าง</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s57" data-label="57 Partner 3 modes">
+  <div class="role-header"><div class="tag">บทบาท 5 · 3 Modes</div><h1 class="slide-title">3 รูปแบบ Partner</h1></div>
+  <div class="tools-grid">
+    <div class="card">
+      <div class="card-label">Study Buddy</div>
+      <div class="prompt-box">ฉันจะอ่าน "<strong>[หนังสือ]</strong>"<br>คุณเป็น<strong>เพื่อนอ่านด้วย</strong><br><br>ทุกครั้งอ่านจบ 1 หน้า:<br>— ถามฉัน 1 คำถาม<br>— แชร์ความคิดของคุณ<br>— ชวนคุย ไม่ใช่สอน<br><br>เริ่มเลย</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Accountability</div>
+      <div class="prompt-box">เป้า: <strong>"อ่าน 2 ชม./วัน<br>× 30 วัน"</strong><br><br>คุณเป็น<strong>เพื่อนคอยเช็ค</strong>:<br>— ทุกวันถามว่าอ่านกี่ชม.<br>— พลาด → ไม่ดุ ถามเกิดอะไร<br>— ทุก 7 วัน สรุป<br><br>เริ่มวันที่ 1</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Reflection</div>
+      <div class="prompt-box">สอบ [วิชา] เสร็จ<br>รู้สึก <strong>[X]</strong><br><br>คุณเป็น<strong>เพื่อนช่วยสะท้อน</strong>:<br>ถามทีละคำถาม อย่า lecture<br>— ข้อไหนดี ทำไม<br>— ข้อไหนพลาด คิดอะไร<br><br>จบด้วย 3 บทเรียน</div>
+    </div>
+  </div>
+</section>
+
+<section id="s58" data-label="58 Partner ขั้นตอน">
+  <div class="role-header"><div class="tag">บทบาท 5 · ขั้นตอน</div><h1 class="slide-title">ขั้นตอน &amp; ผลลัพธ์</h1></div>
+  <div class="role-body">
+    <div class="card">
+      <div class="card-label">5 ขั้นตอน</div>
+      <ol class="act-steps" style="color: var(--text);">
+        <li><span class="n" style="color: var(--coral);">1.</span>ระบุเป้าหมาย/สถานการณ์</li>
+        <li><span class="n" style="color: var(--coral);">2.</span>สั่ง AI เป็น "เพื่อน" (คุยเท่าเทียม)</li>
+        <li><span class="n" style="color: var(--coral);">3.</span>คุยต่อเนื่อง หลายวัน</li>
+        <li><span class="n" style="color: var(--coral);">4.</span>AI ถามย้อน เด็กสะท้อนกลับ</li>
+        <li><span class="n" style="color: var(--coral);">5.</span>จบด้วยบทเรียน</li>
+      </ol>
+    </div>
+    <div class="card" style="background: var(--coral); color: var(--white);">
+      <div class="card-label" style="color: rgba(255,255,255,0.85);">✨ ผลลัพธ์</div>
+      <div style="font-size: 34px; line-height: 1.45; margin-top: 12px;">เด็กมี<strong>เพื่อนคุยเรื่องเรียน 24/7</strong><br>+ self-reflection<br>+ วินัยการเรียน<br>+ ไม่เหงาเวลาทำงาน</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 59. 5 ROLES RECAP ============= -->
+<section id="s59" data-label="59 5 บทบาท สรุป">
+  <div class="eyebrow">Block 2 — สรุป</div>
+  <h1 class="slide-title">5 บทบาทของ AI — ใช้ต่างกันอย่างไร?</h1>
+  <table class="data" style="margin-top: 20px;">
+    <thead><tr><th>บทบาท</th><th>ใช้เมื่อ</th><th>AI ทำตัวยังไง</th><th>เด็กได้อะไร</th></tr></thead>
+    <tbody>
+      <tr><td><strong>🧠 Brainstorm</strong></td><td>หาหัวข้อ หาไอเดีย</td><td>แตกปริมาณ 20 ไอเดีย</td><td>เลือกเอง มั่นใจ</td></tr>
+      <tr><td><strong>⚔️ Debate</strong></td><td>ฝึก argument</td><td>รับบทฝั่งตรงข้าม</td><td>Critical thinking</td></tr>
+      <tr><td><strong>🔍 Criticizer</strong></td><td>หลังทำงานเสร็จ</td><td>วิจารณ์ ไม่แก้ให้</td><td>พัฒนาได้เอง</td></tr>
+      <tr><td><strong>👨‍🏫 Tutor</strong></td><td>เรียนเรื่องใหม่</td><td>Socratic ถามย้อน</td><td>เข้าใจลึก</td></tr>
+      <tr><td><strong>🤝 Partner</strong></td><td>ใช้ต่อเนื่อง</td><td>เพื่อนคู่คิด สะท้อน</td><td>วินัย self-reflection</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============= 60. SECTION BLOCK 3 ============= -->
+<section id="s60" class="section-slide" data-label="60 Section Block 3">
+  <div class="section-label">Block 3 · 12:10 – 12:50</div>
+  <h1>Use Cases +<br>Classroom <span>Management</span></h1>
+  <div class="section-sub">เมนู 20 use cases + กฎห้องเรียน + AI-Proof Assignment + Red Flags</div>
+</section>
+
+<!-- ============= 61. 20 USE CASES ============= -->
+<section id="s61" data-label="61 20 Use Cases">
+  <h1 class="slide-title">20 Use Cases <span class="accent">— เมนูสำหรับครู</span></h1>
+  <div class="slide-sub">เลือกใช้ตามวิชา/ระดับชั้น — <strong>ไม่ต้องใช้ครบทุกอัน</strong></div>
+  <div class="uc-grid">
+    <div>
+      <div class="uc-col-header">🧠 Brainstorm</div>
+      <div class="uc-items">
+        <div class="uc-item"><span class="uc-num">1.</span> โปรเจกต์วิทย์ 20 ไอเดีย<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">2.</span> มุมเรียงความไม่โหล<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">3.</span> สิ่งประดิษฐ์วัสดุเหลือใช้<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">4.</span> TikTok การศึกษา 15 ไอเดีย<div class="uc-tool">Gemini</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="uc-col-header">⚔️ Debate</div>
+      <div class="uc-items">
+        <div class="uc-item"><span class="uc-num">5.</span> Argument หัวข้อร้อน<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">6.</span> ข่าว bias ด้วย 6 Hats<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">7.</span> เตรียมโต้วาที<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">8.</span> Fact-check ข่าว social<div class="uc-tool">Gemini</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="uc-col-header">🔍 Criticize</div>
+      <div class="uc-items">
+        <div class="uc-item"><span class="uc-num">9.</span> วิจารณ์เรียงความไทย<div class="uc-tool">Claude</div></div>
+        <div class="uc-item"><span class="uc-num">10.</span> Presentation script<div class="uc-tool">Claude</div></div>
+        <div class="uc-item"><span class="uc-num">11.</span> ตรวจโจทย์เลข<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">12.</span> Critique โปรเจกต์<div class="uc-tool">Gemini</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="uc-col-header">👨‍🏫 Tutor</div>
+      <div class="uc-items">
+        <div class="uc-item"><span class="uc-num">13.</span> Socratic tutor เรื่องยาก<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">14.</span> อธิบาย 3 ระดับ<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">15.</span> Podcast ทบทวน<div class="uc-tool">NotebookLM</div></div>
+        <div class="uc-item"><span class="uc-num">16.</span> ถามตำรา PDF<div class="uc-tool">NotebookLM</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="uc-col-header">🤝 Partner</div>
+      <div class="uc-items">
+        <div class="uc-item"><span class="uc-num">17.</span> Study buddy<div class="uc-tool">Gemini</div></div>
+        <div class="uc-item"><span class="uc-num">18.</span> Accountability สอบเข้า<div class="uc-tool">Claude</div></div>
+        <div class="uc-item"><span class="uc-num">19.</span> Reflection หลังสอบ<div class="uc-tool">Claude</div></div>
+        <div class="uc-item"><span class="uc-num">20.</span> สรุปคลิป YouTube<div class="uc-tool">NotebookLM</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 62-66. USE CASES DEEP DIVES (highlights per category) ============= -->
+<section id="s62" data-label="62 UC Brainstorm highlights">
+  <div class="eyebrow">หมวด 1 · 🧠 Brainstorm</div>
+  <h1 class="slide-title">Use Cases แนะนำ — Brainstorm</h1>
+  <div class="uc-deep">
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 1</div>
+      <div class="uc-deep-title">แตกไอเดียโปรเจกต์วิทย์ 20 ไอเดีย</div>
+      <div class="uc-deep-meta">🧠 Brainstorm · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ 20 ไอเดียเทียบกัน เลือกได้มั่นใจ</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 2</div>
+      <div class="uc-deep-title">หามุมเรียงความไม่โหล</div>
+      <div class="uc-deep-meta">🧠 Brainstorm · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ เรียงความโดดเด่น ไม่ซ้ำเพื่อน</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 3</div>
+      <div class="uc-deep-title">สิ่งประดิษฐ์จากวัสดุเหลือใช้</div>
+      <div class="uc-deep-meta">🧠 Brainstorm · Gemini · ป.ปลาย+</div>
+      <div class="uc-deep-out">✨ สิ่งประดิษฐ์ 1 ชิ้น + creative thinking</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 4</div>
+      <div class="uc-deep-title">หัวข้อ TikTok การศึกษา 15 ไอเดีย</div>
+      <div class="uc-deep-meta">🧠 Brainstorm · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ คลิป 1 ชิ้น + content creation</div>
+    </div>
+  </div>
+</section>
+
+<section id="s63" data-label="63 UC Debate highlights">
+  <div class="eyebrow">หมวด 2 · ⚔️ Debate</div>
+  <h1 class="slide-title">Use Cases แนะนำ — Debate</h1>
+  <div class="uc-deep">
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 5</div>
+      <div class="uc-deep-title">ฝึก argument หัวข้อร้อน</div>
+      <div class="uc-deep-meta">⚔️ Debate · Gemini · ม.ปลาย</div>
+      <div class="uc-deep-out">✨ argument ผ่านการท้าทาย พร้อมใช้</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 6</div>
+      <div class="uc-deep-title">วิเคราะห์ข่าว bias ด้วย 6 Hats</div>
+      <div class="uc-deep-meta">⚔️ Debate · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ อ่านข่าวอย่างวิจารณ์</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 7</div>
+      <div class="uc-deep-title">เตรียมโต้วาที — AI ฝั่งตรงข้าม</div>
+      <div class="uc-deep-meta">⚔️ Debate · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ พร้อมโต้วาทีอย่างมั่นใจ</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 8</div>
+      <div class="uc-deep-title">Fact-check ข่าว social</div>
+      <div class="uc-deep-meta">⚔️ Debate · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ ไม่แชร์ fake news</div>
+    </div>
+  </div>
+</section>
+
+<section id="s64" data-label="64 UC Criticize highlights">
+  <div class="eyebrow">หมวด 3 · 🔍 Criticize</div>
+  <h1 class="slide-title">Use Cases แนะนำ — Criticize</h1>
+  <div class="uc-deep">
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 9</div>
+      <div class="uc-deep-title">วิจารณ์เรียงความภาษาไทย</div>
+      <div class="uc-deep-meta">🔍 Criticize · Claude · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ เรียงความพัฒนา + ทักษะรับ feedback</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 10</div>
+      <div class="uc-deep-title">วิจารณ์ Presentation Script</div>
+      <div class="uc-deep-meta">🔍 Criticize · Claude · ม.ปลาย</div>
+      <div class="uc-deep-out">✨ Presentation แน่นขึ้น</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 11</div>
+      <div class="uc-deep-title">ตรวจโจทย์เลข — ไม่เฉลย</div>
+      <div class="uc-deep-meta">🔍 Criticize · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ เข้าใจจุดพลาด แก้เองได้</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 12</div>
+      <div class="uc-deep-title">Critique โปรเจกต์วิทย์</div>
+      <div class="uc-deep-meta">🔍 Criticize · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ โปรเจกต์แข็ง + พร้อมตอบกรรมการ</div>
+    </div>
+  </div>
+</section>
+
+<section id="s65" data-label="65 UC Tutor highlights">
+  <div class="eyebrow">หมวด 4 · 👨‍🏫 Tutor</div>
+  <h1 class="slide-title">Use Cases แนะนำ — Tutor</h1>
+  <div class="uc-deep">
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 13</div>
+      <div class="uc-deep-title">Socratic tutor เรื่องยาก</div>
+      <div class="uc-deep-meta">👨‍🏫 Tutor · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ เข้าใจลึกจากการคิดเอง</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 14</div>
+      <div class="uc-deep-title">อธิบาย 3 ระดับ</div>
+      <div class="uc-deep-meta">👨‍🏫 Tutor · Gemini · ป.ปลาย-ม.ปลาย</div>
+      <div class="uc-deep-out">✨ เข้าใจตั้งแต่พื้นถึงลึก</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 15</div>
+      <div class="uc-deep-title">Podcast ทบทวนก่อนสอบ</div>
+      <div class="uc-deep-meta">👨‍🏫 Tutor · NotebookLM · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ Podcast ทบทวน ฟังได้ทุกที่</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 16</div>
+      <div class="uc-deep-title">ถามตำรา (upload PDF)</div>
+      <div class="uc-deep-meta">👨‍🏫 Tutor · NotebookLM · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ ตำรากลายเป็น chatbot</div>
+    </div>
+  </div>
+</section>
+
+<section id="s66" data-label="66 UC Partner highlights">
+  <div class="eyebrow">หมวด 5 · 🤝 Partner</div>
+  <h1 class="slide-title">Use Cases แนะนำ — Partner</h1>
+  <div class="uc-deep">
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 17</div>
+      <div class="uc-deep-title">Study buddy อ่านหนังสือ</div>
+      <div class="uc-deep-meta">🤝 Partner · Gemini · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ อ่านไม่เหงา เข้าใจลึก</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 18</div>
+      <div class="uc-deep-title">Accountability partner สอบเข้า</div>
+      <div class="uc-deep-meta">🤝 Partner · Claude · ม.ปลาย</div>
+      <div class="uc-deep-out">✨ วินัยอ่าน ถึงเป้า</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 19</div>
+      <div class="uc-deep-title">Reflection partner หลังสอบ</div>
+      <div class="uc-deep-meta">🤝 Partner · Claude · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ self-reflection + สอบดีขึ้น</div>
+    </div>
+    <div class="uc-deep-card">
+      <div class="uc-deep-num">UC 20</div>
+      <div class="uc-deep-title">สรุปคลิป YouTube ก่อนสอบ</div>
+      <div class="uc-deep-meta">🤝 Partner · NotebookLM · ม.ต้น-ปลาย</div>
+      <div class="uc-deep-out">✨ เรียนจากคลิปมีประสิทธิภาพ 3 เท่า</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 67. CLASSROOM RULES ============= -->
+<section id="s67" data-label="67 กฎห้องเรียน 5 ข้อ">
+  <div class="eyebrow">Classroom Management</div>
+  <h1 class="slide-title">กฎห้องเรียน <span class="accent">5 ข้อ</span></h1>
+  <div class="slide-sub">ตั้งก่อนให้เด็กใช้ AI — ทุกคนในห้องรู้กฎเดียวกัน</div>
+  <div class="rules-grid">
+    <div class="rule-item"><div class="num-badge">1</div><div class="rule-title">Transparency</div><div class="rule-text">เปิดเผยว่าใช้ AI ช่วยอะไร — <strong>ไม่ใช่ลอกแล้วบอกว่าเขียนเอง</strong></div></div>
+    <div class="rule-item"><div class="num-badge">2</div><div class="rule-title">Understanding</div><div class="rule-text">อธิบายปากเปล่าได้ว่างานหมายความว่าอะไร — ถ้าอธิบายไม่ได้ = ยังไม่ได้เรียนรู้</div></div>
+    <div class="rule-item"><div class="num-badge">3</div><div class="rule-title">Process, not Output</div><div class="rule-text">ส่ง draft 1 + draft 2 + final — เห็นการพัฒนา ไม่ใช่แค่ผลสุดท้าย</div></div>
+    <div class="rule-item"><div class="num-badge">4</div><div class="rule-title">Privacy</div><div class="rule-text">ห้าม: ชื่อ-นามสกุลจริง, เลข ปชช., รูปเพื่อน, ปัญหาครอบครัว — ใช้ชื่อสมมติ</div></div>
+    <div class="rule-item"><div class="num-badge">5</div><div class="rule-title">Verify</div><div class="rule-text">ข้อมูล AI บอก (ตัวเลข ชื่อ ทฤษฎี) เช็คแหล่งอื่นก่อนเสมอ — AI อาจแต่ง</div></div>
+  </div>
+</section>
+
+<!-- ============= 68. AI-PROOF ASSIGNMENT ============= -->
+<section id="s68" data-label="68 AI-Proof Assignment">
+  <div class="eyebrow">ออกแบบ Assignment</div>
+  <h1 class="slide-title">AI-Proof Assignment <span class="accent">— 4 วิธี</span></h1>
+  <div class="slide-sub">ออกแบบงานที่ AI <strong>ลอกไม่ได้</strong> (หรือลอกแล้วครูดูออก)</div>
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-num">1</div>
+      <div class="proof-title">ใส่บริบทห้องเรียน</div>
+      <div class="proof-desc">งานต้องอ้างถึง: ชื่อครู ชื่อโรงเรียน เหตุการณ์จริงในห้อง ชื่อเพื่อน (สมมติ) — AI ตอบไม่ได้เพราะไม่รู้</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">2</div>
+      <div class="proof-title">Reflect ประสบการณ์ตัวเอง</div>
+      <div class="proof-desc">"เล่าเหตุการณ์วัยเด็กที่..." / "ตอนเจอเพื่อนใหม่ครั้งแรก..." — AI ไม่มีประสบการณ์จริง ต้องแต่ง</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">3</div>
+      <div class="proof-title">ส่งกระบวนการ ไม่ใช่แค่ผลสุดท้าย</div>
+      <div class="proof-desc">Draft 3 รอบ + บันทึกการแก้ + screenshot การใช้ AI + อธิบายกระบวนการคิด</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num">4</div>
+      <div class="proof-title">Oral Defense</div>
+      <div class="proof-desc">ส่งงานเสร็จต้องนำเสนอ 3 นาที + ตอบคำถามครู — อธิบายไม่ได้ = ไม่เข้าใจงานตัวเอง</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 69. RED FLAGS ============= -->
+<section id="s69" data-label="69 Red Flags">
+  <div class="eyebrow">สัญญาณที่ครูต้องสังเกต</div>
+  <h1 class="slide-title">Red Flags <span class="accent">— 7 สัญญาณ</span></h1>
+  <div class="flags-grid">
+    <div class="flag"><div class="flag-icon">⚡</div><div class="flag-text">งานเด็กเปลี่ยนคุณภาพกระทันหัน<span class="small">อ่อน → สมบูรณ์เกินอายุ</span></div></div>
+    <div class="flag"><div class="flag-icon">📚</div><div class="flag-text">ใช้ศัพท์เกินระดับชั้น<span class="small">"นัยสำคัญทางสถิติ" ใน ม.1</span></div></div>
+    <div class="flag"><div class="flag-icon">🤖</div><div class="flag-text">โครงสร้างแข็งทื่อ<span class="small">"เริ่มต้นด้วย, ประการต่อมา, ในท้ายที่สุด"</span></div></div>
+    <div class="flag"><div class="flag-icon">🌍</div><div class="flag-text">ไม่มีตัวอย่างจากห้อง/ท้องถิ่น<span class="small">มีแต่ตัวอย่างทั่วไป</span></div></div>
+    <div class="flag"><div class="flag-icon">🗣️</div><div class="flag-text">เด็กตอบปากเปล่าไม่ได้<span class="small">ว่างานของตัวเองหมายความว่าอะไร</span></div></div>
+    <div class="flag"><div class="flag-icon">✨</div><div class="flag-text">Format ดีผิดปกติ<span class="small">Heading, bullet ระเบียบเกินไป + มี emoji</span></div></div>
+  </div>
+</section>
+
+<!-- ============= 70. WHAT TO DO ============= -->
+<section id="s70" class="dark-slide" data-label="70 ถ้าเจอ Red Flag">
+  <div class="eyebrow">ถ้าเจอ Red Flag</div>
+  <h1 class="slide-title">อย่าดุทันที — ถามก่อน</h1>
+  <div class="two-col" style="margin-top: 40px;">
+    <div class="card" style="background: rgba(255,255,255,0.08); color: var(--white);">
+      <div class="card-big-label" style="color: var(--coral);">คำถามสำคัญ</div>
+      <div style="font-size: 36px; line-height: 1.5; font-weight: 600;">"อธิบายงานนี้<br>ให้ครูฟังหน่อย"</div>
+    </div>
+    <div class="card" style="background: rgba(255,255,255,0.08); color: var(--white);">
+      <div class="card-big-label" style="color: var(--coral);">ผลลัพธ์</div>
+      <ul class="bullet-list">
+        <li style="color: rgba(255,255,255,0.9);"><strong style="color: var(--white);">อธิบายไม่ได้</strong> → ทำใหม่ + สอนวิธีใช้ AI ถูก</li>
+        <li style="color: rgba(255,255,255,0.9);"><strong style="color: var(--white);">อธิบายได้</strong> → ไม่เป็นไร แค่สอน Transparency</li>
+        <li style="color: rgba(255,255,255,0.9);">สอนกฎ <strong style="color: var(--white);">"Understanding"</strong> ให้ชัด</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 71. BIG QUOTE ============= -->
+<section id="s71" data-label="71 Big Quote">
+  <div class="mantra">
+    <div class="mantra-txt">
+      งานดี <strong>ไม่ใช่</strong> สัญญาณว่าเด็กเก่ง<br>
+      งาน<strong>ที่อธิบายได้</strong> คือสัญญาณว่าเด็กเข้าใจ
+    </div>
+    <div class="mantra-by">— หลักการออกแบบการประเมินในยุค AI</div>
+  </div>
+</section>
+
+<!-- ============= 72. ACTION PLAN ============= -->
+<section id="s72" data-label="72 Action Plan 1 สัปดาห์">
+  <div class="eyebrow">หลัง Workshop</div>
+  <h1 class="slide-title">Action Plan <span class="accent">1 สัปดาห์</span></h1>
+  <div class="plan-grid">
+    <div class="day-card first"><div class="day-label">จันทร์ ✓</div><div class="day-action">ตั้ง Classroom Rules 5 ข้อ<br>ในห้องแรกที่สอน</div><div class="day-tool">กระดาษ</div></div>
+    <div class="day-card"><div class="day-label">อังคาร</div><div class="day-action">ลอง 1 บทบาท AI<br>ด้วยตัวเอง (Brainstorm)</div><div class="day-tool">Gemini</div></div>
+    <div class="day-card"><div class="day-label">พุธ</div><div class="day-action">ทดลอง Tutor Battle<br>กับเพื่อนครู 1 คน</div><div class="day-tool">Gemini</div></div>
+    <div class="day-card"><div class="day-label">พฤหัสบดี</div><div class="day-action">ให้เด็ก 1 ห้องลอง<br>Use Case 15 (Podcast)</div><div class="day-tool">NotebookLM</div></div>
+    <div class="day-card"><div class="day-label">ศุกร์</div><div class="day-action">ดีไซน์ assignment ใหม่<br>1 ชิ้นแบบ AI-Proof</div><div class="day-tool">กระดาษ</div></div>
+    <div class="day-card weekend"><div class="day-label" style="color: var(--text-mid);">เสาร์–อาทิตย์</div><div class="day-action">สรุปผล 1 หน้า<br>+ ส่งต่อเพื่อนครู 1 คน</div><div class="day-tool" style="color: var(--text-mid);">—</div></div>
+  </div>
+</section>
+
+<!-- ============= CLOSING ============= -->
+<section id="s74" class="closing-slide" data-label="74 Closing">
+  <div class="closing-label">ครูสอนเด็กใช้ AI · Workshop 4 ชั่วโมง</div>
+  <div class="closing-quote">
+    "AI ไม่ได้มาแทน<strong>ครูที่ดี</strong><br>
+    แต่<strong>ครูที่ใช้ AI เป็น</strong><br>
+    จะแทนครูที่ไม่ใช้"
+  </div>
+  <div class="closing-attr">— ครูสอนเด็กใช้ AI เรียน —</div>
+  <div class="tool-chips">
+    <div class="chip">Gemini</div>
+    <div class="chip">NotebookLM</div>
+    <div class="chip">Claude</div>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>
