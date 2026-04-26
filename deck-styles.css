@@ -2,7 +2,7 @@
 body { background: #1C1715; font-family: 'IBM Plex Sans Thai Looped', 'IBM Plex Sans', sans-serif; -webkit-font-smoothing: antialiased; }
 
 /* Anthropic-ish pairing: serif for editorial titles, sans for body */
-.slide-title, .section-slide h1, #s1 .main-title, .mantra .mantra-txt, .closing-slide .closing-quote, .big-quote, .deep-dive-head, .block-name, .tool-card .tool-name, .role-header h1, .big-stat .stat-num {
+.slide-title, .section-slide h1, #s1 .main-title, .mantra .mantra-txt, .closing-slide .closing-quote, .big-quote, .deep-dive-head, .block-name, .tool-card .tool-name, .role-header h1, .big-stat .stat-num, .card-big-label {
   font-family: 'Noto Serif Thai', 'Georgia', serif;
   letter-spacing: -0.01em;
 }
@@ -175,10 +175,11 @@ p, li, td, .card-content, .slide-sub {
   letter-spacing: 0.06em;
 }
 .card-big-label {
-  font-size: 32px;
+  font-size: 33px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 4px;
+  line-height: 1.2;
 }
 .card-content {
   font-size: var(--small);
@@ -191,7 +192,7 @@ p, li, td, .card-content, .slide-sub {
   color: var(--white);
   border-radius: 10px;
   padding: 24px 28px;
-  font-size: 25px;
+  font-size: 27px;
   line-height: 1.7;
   font-family: 'IBM Plex Mono', 'IBM Plex Sans Thai Looped', monospace;
   font-weight: 400;
@@ -250,7 +251,7 @@ p, li, td, .card-content, .slide-sub {
 .compare-bad { background: #F5E8E3; }
 .compare-good { background: #E8EFE5; }
 .compare-header {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 800;
   margin-bottom: 16px;
 }
@@ -266,25 +267,29 @@ p, li, td, .card-content, .slide-sub {
 table.data {
   width: 100%;
   border-collapse: collapse;
+  font-family: 'IBM Plex Sans Thai Looped', sans-serif;
 }
 table.data thead th {
   background: var(--text);
   color: var(--white);
-  font-size: var(--small);
+  font-size: 27px;
   font-weight: 600;
   padding: 18px 24px;
   text-align: left;
+  letter-spacing: 0.01em;
 }
 table.data tbody tr:nth-child(odd) { background: var(--sand); }
 table.data tbody tr:nth-child(even) { background: var(--bg); }
 table.data td {
-  font-size: var(--small);
-  padding: 18px 24px;
-  vertical-align: top;
+  font-size: 27px;
+  padding: 16px 24px;
+  vertical-align: middle;
   line-height: 1.5;
 }
 table.data td.time-col { font-weight: 700; color: var(--coral); white-space: nowrap; }
-table.data td.detail { font-size: 24px; color: var(--text-mid); }
+table.data td span.detail { font-size: 24px; color: var(--text-mid); display: block; margin-top: 4px; line-height: 1.45; }
+table.data td.detail { font-size: 25px; color: var(--text-mid); }
+table.data td strong { font-weight: 700; white-space: nowrap; }
 
 /* Role header layout */
 .role-header {
@@ -336,7 +341,7 @@ table.data td.detail { font-size: 24px; color: var(--text-mid); }
   letter-spacing: 0.06em;
 }
 .deep-dive-eg {
-  font-size: 30px;
+  font-size: var(--small);
   line-height: 1.5;
   color: var(--text);
 }
@@ -402,7 +407,14 @@ table.data td.detail { font-size: 24px; color: var(--text-mid); }
   background: rgba(0,0,0,0.25);
   border-radius: 8px;
   padding: 18px 22px;
-  font-size: 26px;
+  font-size: var(--label);
   line-height: 1.55;
   color: rgba(255,255,255,0.95);
+}
+.act-step-detail {
+  font-size: 26px;
+  opacity: 0.75;
+  display: block;
+  margin-top: 4px;
+  line-height: 1.4;
 }
